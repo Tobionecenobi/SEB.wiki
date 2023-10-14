@@ -2,19 +2,7 @@
 
 ## Classes:
 
-### 1. Abstract_subunit
-
-**Description:**  
-This class serves as an abstract base class for other subunit and structure classes in the library.
-
-**Public Member Functions:**
-
-- `virtual void update()`:  
-  A pure virtual function that needs to be overridden by derived classes.
-
----
-
-### 2. SEB
+### 1. SEB
 
 **Description:**  
 Represents the main class of the library.
@@ -29,6 +17,18 @@ Represents the main class of the library.
 
 - `void add_subunit(Subunit &subunit)`:  
   Adds a subunit to the SEB object.
+
+---¨
+
+### 2. Abstract_subunit
+
+**Description:**  
+This class serves as an abstract base class for other subunit and structure classes in the library.
+
+**Public Member Functions:**
+
+- `virtual void update()`:  
+  A pure virtual function that needs to be overridden by derived classes.
 
 ---
 
