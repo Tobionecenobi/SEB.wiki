@@ -18,7 +18,7 @@ Represents the main class of the library.
 - `void add_subunit(Subunit &subunit)`:  
   Adds a subunit to the SEB object.
 
----¨
+---
 
 ### 2. Abstract_subunit
 
