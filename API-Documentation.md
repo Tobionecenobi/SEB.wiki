@@ -539,8 +539,39 @@ Provides a user front end for generating unnormalized form factors for a specifi
 Returns an `ex` that represents the unnormalized form factor for the specified structure or sub-unit with all variables substituted by \( x \).
 
 ---
+---
 
+### `ex World::FormFactorGeneric_Unnormalized(string name, int depth)`
 
+**Description:**  
+Provides a user front end for generating unnormalized form factors for a specified structure or sub-unit using the `GENERIC` representation. In this method, the entire equation is substituted with \( F \).
+
+**Parameters:**  
+- `name (string)`: The name of the structure or sub-unit for which the unnormalized form factor is generated.
+- `depth (int)`: Specifies the depth at which the form factor should be considered.
+
+**Return Value:**  
+Returns an `ex` that represents the unnormalized form factor for the specified structure or sub-unit with the whole equation represented by \( F \).
+
+---
+---
+
+### `ex World::FormFactor_Normalization(string name, int depth)`
+
+**Description:**  
+Provides a user front end for generating normalization form factors for a specified structure or sub-unit using the `BETA` representation.
+
+**Parameters:**  
+- `name (string)`: The name of the structure or sub-unit for which the normalization form factor is generated.
+- `depth (int)`: Specifies the depth at which the form factor should be considered.
+
+**Return Value:**  
+Returns an `ex` that represents the normalization form factor for the specified structure or sub-unit with respect to the `BETA` weighting.
+
+**Exceptions:**  
+Raises `SEBException` if any internal error occurs, such as invalid structure names, negative depth, or any other inconsistency in the provided parameters.
+
+---
 
 
 ## Examples
