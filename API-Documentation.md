@@ -148,11 +148,6 @@ Returns a `GraphID`, which is a unique identifier for the newly added graph.
 ---
 
 ---
-
-
----
-
----
 ### `GraphID World::Add(GraphID gid, structName name)`
 
 **Description:**  
@@ -246,7 +241,16 @@ Raises `SEBException` if:
 - The supplied `gid` is not valid.
 - The names of structures at the highest level aren't valid or already exist.
 - There's an error in the path syntax of `r1` or `r2`.
-- There's a mismatch in the graph IDs internally.
+- There's a mismatch in the graph IDs internally.¨'
+
+**Implementation Details:**  
+- Validates `gid` and the existence of structure names extracted from `r1` and `r2`.
+- Ensures that the paths of `r1` and `r2` down to the sub-unit and reference point are correct.
+- Handles the addition of random distributed reference points if specified with a hash tag.
+- Creates a new `Structure` with `newname`, `gid`, and `GLEX`.
+- Links the new structure to the existing one by updating `subGraphs`, `nameCatalog`, `typeCatalog`, and `links`.
+- Verifies that the `GraphID` derived from the new structure's prefix matches the existing one to ensure consistency.
+- The function concludes by returning the verified `GraphID`.
 
 ---
 ---
@@ -286,7 +290,7 @@ Raises `SEBException` if:
 ### `ReferencePointList World::Path(refPoint r1, refPoint r2, int depth, bool doCheck)`
 
 **Description:**  
-Provides paths between pairs of reference points at a user-specified depth. The path is specified at the same height as the two starting reference points. This function is not used by SEB.
+This function is designed to provide paths between pairs of reference points at a user-specified depth within the same structure or reference point in the 'World'. It is particularly tailored for cases where the path is required at the same hierarchical level as the starting reference points. This function is not utilized by SEB (Structure Exploration Browser), but it offers flexibility for users to query paths at specific depths.
 
 **Parameters:**  
 - `r1 (refPoint)`: The starting reference point.
@@ -305,52 +309,73 @@ Raises `SEBException` if:
 - There's an issue with the starting or ending reference point.
 - An internal error occurs.
 
+**Implementation Details:**  
+- Validates the common structure or reference point for `r1` and `r2`, as well as the depth and existence of the structure.
+- Handles trivial cases directly, like when `r1` and `r2` are linked, identical, or at zero depth.
+- In non-trivial cases, it recursively calls `Path` or `findpath` depending on the structure or sub-unit context.
+- The function concatenates paths and adjusts the path list based on the link status of the reference points.
+- For sub-units, it simply returns a list containing `r1` and `r2`.
+- The function concludes by returning the calculated path or throwing an exception if an internal error occurs.
+
 ---
 ---
 
 ### `ex World::PhaseFactor(refPoint r1, refPoint r2, int depth, int varForm)`
 
 **Description:**  
-Provides a user front end for generating the phase factor between two given reference points. Both \( r1 \) and \( r2 \) should start at the same level in the structure, ensuring they share a prefix.
+This function provides a user interface to generate the phase factor between two reference points, `r1` and `r2`, within the same structure. Both reference points should start at the same level in the structure, sharing a common prefix. The phase factor is a key concept in structural analysis and this function facilitates its calculation at a specified depth and variable form.
 
 **Parameters:**  
-- `r1 (refPoint)`: The starting reference point.
-- `r2 (refPoint)`: The termination reference point.
-- `depth (int)`: Specifies the depth at which the phase factor should be considered. 
-- `varForm (int)`: Specifies the form in which the phase factor should be represented.
+- `r1 (refPoint)`: The first reference point in the structure.
+- `r2 (refPoint)`: The second reference point in the structure.
+- `depth (int)`: The depth at which the phase factor is to be calculated.
+- `varForm (int)`: An integer representing the variable form for the phase factor calculation.
 
 **Return Value:**  
-Returns an `ex` that represents the phase factor between `r1` and `r2` at the specified depth.
+Returns an `ex` object representing the phase factor between `r1` and `r2`.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- Both reference points aren't in the same structure/reference point.
-- Depth is negative.
-- A name in the reference points doesn't exist in the world.
-- There's an issue with the starting or ending reference point.
+- Throws `SEBException` if `r1` and `r2` do not share the same structure or reference point.
+- Throws `SEBException` for negative depth values.
+- Throws `SEBException` if the structure or reference point is unknown in the world.
+- Exceptions include additional call stack information for debugging purposes.
 
+**Implementation Details:**  
+- Validates that `r1` and `r2` are in the same structure and that the specified depth is non-negative.
+- Checks the existence of the structure or reference point within the world.
+- Ensures path syntax is correct for structures.
+- Clears any existing data in `betas` and `params` to prepare for new calculations.
+- Calls `GenerateRefToRef` to compute the phase factor based on the provided parameters.
+- The function concludes by returning the calculated phase factor or throwing an exception if an error occurs.
 ---
 ---
 
 ### `ex World::FormFactorAmplitude(refPoint ref, int depth, int varForm)`
 
 **Description:**  
-Provides a user front end for generating form factor amplitudes for a specified reference point. The method returns a normalized scattering expression.
+This function serves as the user interface for generating form factor amplitudes for a specified reference point within the 'World'. It calculates the normalized scattering expression based on the provided reference point, depth, and variable form. The form factor amplitude is a critical measure in structural analysis, particularly in the context of scattering studies.
 
 **Parameters:**  
-- `ref (refPoint)`: The reference point for which the form factor amplitude is generated.
-- `depth (int)`: Specifies the depth at which the form factor amplitude should be considered. 
-- `varForm (int)`: Specifies the form in which the form factor amplitude should be represented.
+- `ref (refPoint)`: The reference point for which the form factor amplitude is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
+- `varForm (int)`: An integer specifying the variable form used in the calculation.
 
 **Return Value:**  
-Returns an `ex` that represents the normalized scattering expression for the specified reference point.
+Returns an `ex` object representing the normalized form factor amplitude for the specified reference point.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- Depth is negative.
-- A name in the reference point doesn't exist in the world.
-- The string doesn't specify a reference point.
-- There's an issue with the reference point.
+- Throws `SEBException` for negative depth values.
+- Throws `SEBException` if the specified name is unknown in the world.
+- Throws `SEBException` if the input string does not specify a valid reference point.
+- Exceptions include additional call stack information for debugging purposes.
+
+**Implementation Details:**  
+- Validates the depth, the existence of the structure or reference point, and checks if the input string specifies a valid reference point.
+- For structures, it ensures the correctness of the path syntax.
+- Clears any existing data in `betas` and `params` before starting the calculation.
+- Uses `GenerateRefToAll` to calculate the form factor amplitude for the given reference point at the specified depth and variable form.
+- Normalizes the scattering expression by dividing the calculated form factor amplitude by the beta representation of the same.
+- Concludes by returning the normalized form factor amplitude or throwing an exception in case of errors.
 
 ---
 ---
@@ -358,44 +383,58 @@ Raises `SEBException` if:
 ### `ex World::FormFactorAmplitude_Unnormalized(refPoint ref, int depth, int varForm)`
 
 **Description:**  
-Provides a user front end for generating unnormalized form factor amplitudes for a specified reference point. The method returns the scattering expression weighted by beta, but it doesn't normalize by dividing by the sum of beta values.
+This function is a user interface for generating the form factor amplitude for a given reference point in the 'World', without normalizing the result. It calculates the beta-weighted form factor amplitude, but unlike the `FormFactorAmplitude` function, it does not divide the result by the sum of beta to normalize it.
 
 **Parameters:**  
-- `ref (refPoint)`: The reference point for which the form factor amplitude is generated.
-- `depth (int)`: Specifies the depth at which the form factor amplitude should be considered. 
-- `varForm (int)`: Specifies the form in which the form factor amplitude should be represented.
+- `ref (refPoint)`: The reference point for which the form factor amplitude is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
+- `varForm (int)`: An integer specifying the variable form used in the calculation.
 
 **Return Value:**  
-Returns an `ex` that represents the unnormalized scattering expression for the specified reference point.
+Returns an `ex` object representing the unnormalized form factor amplitude for the specified reference point.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- Depth is negative.
-- A name in the reference point doesn't exist in the world.
-- The string doesn't specify a reference point.
-- There's an issue with the reference point.
+- Throws `SEBException` for negative depth values.
+- Throws `SEBException` if the specified name is unknown in the world.
+- Throws `SEBException` if the input string does not specify a valid reference point.
+- Exceptions include additional call stack information for debugging purposes.
 
+**Implementation Details:**  
+- Validates the depth, the existence of the structure or reference point, and checks if the input string specifies a valid reference point.
+- For structures, it ensures the correctness of the path syntax.
+- Clears any existing data in `betas` and `params` before starting the calculation.
+- Uses `GenerateRefToAll` to calculate the form factor amplitude for the given reference point at the specified depth and variable form.
+- The function differs from `FormFactorAmplitude` as it does not perform normalization by dividing by the sum of beta.
+- Concludes by returning the unnormalized form factor amplitude or throwing an exception in case of errors.
 ---
 ---
 
 ### `ex World::FormFactor(structName myself, int depth, int varForm)`
 
 **Description:**  
-Provides a user front end for generating form factors for a specified structure or sub-unit. Everything is weighted by beta factors and normalized by the square of the sum of beta values.
+This function is designed to generate form factors for a specified structure or sub-unit within the 'World'. The form factors are weighted by beta factors and normalized by the square of the sum of beta factors. It serves as a user interface to compute these form factors at a given depth and with a specified variable form.
 
 **Parameters:**  
-- `myself (structName)`: The name of the structure or sub-unit for which the form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered. 
-- `varForm (int)`: Specifies the form in which the form factor should be represented.
+- `myself (structName)`: The name of the structure or sub-unit for which the form factor is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
+- `varForm (int)`: An integer specifying the variable form used in the calculation.
 
 **Return Value:**  
-Returns an `ex` that represents the normalized scattering expression for the specified structure or sub-unit.
+Returns an `ex` (GiNaC expression) object representing the normalized form factor for the specified structure or sub-unit.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- The given name contains a colon or period, indicating it's not a valid structure or sub-unit name.
-- The name doesn't exist in the world.
-- Depth is negative.
+- Throws `SEBException` if the structure or sub-unit name contains invalid characters like colons (:) or periods (.).
+- Throws `SEBException` if the specified structure or sub-unit name is unknown in the world.
+- Throws `SEBException` for negative depth values.
+- Exceptions include additional call stack information for debugging purposes.
+
+**Implementation Details:**  
+- Validates the structure or sub-unit name, ensuring it doesn't contain invalid characters and is known in the world.
+- Checks for a non-negative depth value.
+- Clears any existing data in `betas` and `params` before starting the calculation.
+- Calls `GenerateAllToAll` to compute the form factor for the given structure or sub-unit at the specified depth and variable form.
+- Normalizes the result by dividing the calculated form factor by the square of the sum of beta factors.
+- The function concludes by returning the normalized form factor or throwing an exception in case of errors.
 
 ---
 ---
@@ -403,21 +442,29 @@ Raises `SEBException` if:
 ### `ex World::FormFactor_Unnormalized(string myself, int depth, int varForm)`
 
 **Description:**  
-Provides a user front end for generating form factors for a specified structure or sub-unit. Everything is weighted by beta factors, but the result is not normalized.
+This function is a user interface for generating unnormalized form factors for a specified structure or sub-unit within the 'World'. In this context, the form factors are weighted by beta factors but are not normalized. The function calculates these factors at a given depth and using a specified variable form.
 
 **Parameters:**  
-- `myself (string)`: The name of the structure or sub-unit for which the form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered. 
-- `varForm (int)`: Specifies the form in which the form factor should be represented.
+- `myself (string)`: The name of the structure or sub-unit for which the form factor is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
+- `varForm (int)`: An integer specifying the variable form used in the calculation.
 
 **Return Value:**  
-Returns an `ex` that represents the beta-weighted scattering expression for the specified structure or sub-unit.
+Returns an `ex` (GiNaC expression) object representing the unnormalized form factor for the specified structure or sub-unit.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- The given name contains a colon or period, indicating it's not a valid structure or sub-unit name.
-- The name doesn't exist in the world.
-- Depth is negative.
+- Throws `SEBException` if the structure or sub-unit name contains invalid characters like colons (:) or periods (.).
+- Throws `SEBException` if the specified structure or sub-unit name is unknown in the world.
+- Throws `SEBException` for negative depth values.
+- Exceptions include additional call stack information for debugging purposes.
+
+**Implementation Details:**  
+- Validates the structure or sub-unit name to ensure it is free from invalid characters and is known in the world.
+- Checks for a non-negative depth value.
+- Clears any existing data in `betas` and `params` before beginning the calculation.
+- Utilizes `GenerateAllToAll` to compute the form factor for the given structure or sub-unit at the specified depth and variable form.
+- Unlike the normalized version, this function does not divide the result by the sum of beta factors.
+- The function concludes by returning the unnormalized form factor or throwing an exception in case of errors.
 
 ---
 ---
