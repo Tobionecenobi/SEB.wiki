@@ -120,52 +120,64 @@ Adds a new sub unit that is not connected to anything. Thus, it receives its own
 Returns a `GraphID` that represents the unique graph identifier for the newly added sub-unit.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- There are bad symbols in the `subName` or `tag`.
-- The `name` already exists in the world.
-- The supplied `subUnit` pointer does not point to a valid sub-unit.
+- Throws `SEBException` if the `name` or `tag` contains bad symbols.
+- Throws `SEBException` if the `name` already exists in the world.
+- Throws `SEBException` if the provided `sub` pointer does not point to a valid sub-unit.
+- Any exception is caught, enriched with the call stack information, and re-thrown.
+---
+---
+### `GraphID World::Add(string subtype, subName name, string tag)`
+
+**Description:**  
+This overloaded `Add` function serves as a helper to add a new sub-unit to the 'World' object. It simplifies the process by allowing the creation and addition of a sub-unit based on its type, name, and an optional tag. The function internally creates a sub-unit of the specified `subtype` and then proceeds with the addition process.
+
+**Parameters:**  
+- `subtype (string)`: The type of the sub-unit to be created and added.
+- `name (subName)`: The name to be associated with the sub-unit.
+- `tag (string)`: An optional tag for additional identification of the sub-unit.
+
+**Return Value:**  
+Returns a `GraphID`, which is a unique identifier for the newly added graph.
+
+**Implementation Details:**  
+- The function begins by creating a sub-unit using the `CreateSubunit` function, passing `subtype` as an argument.
+- It then calls the original `Add` function with the newly created sub-unit, `name`, and `tag` as arguments.
+- The original `Add` function handles all the checks and processes involved in adding the sub-unit to the 'World'.
+- The `GraphID` of the newly added graph is returned as the function result.
 
 ---
 
 ---
 
+
+---
+
+---
 ### `GraphID World::Add(GraphID gid, structName name)`
 
 **Description:**  
-Adds a new structure to the world, think of this as a bag that contains a lot of connected sub-units but gives them a new name. Using the structure, we can continue to build structures by linking additional structures into it, analogously to linking sub-units to sub-units. It is not possible to addAndLink a sub-unit to a structure, but the single sub-unit can be wrapped in a structure and linked that way.
+This function is designed to add a new structure to the 'World'. A structure is conceptualized as a collection of connected sub-units, assigned under a new unique name. The function facilitates the expansion of the world by enabling the addition of structures, which can be further linked to create larger constructs. Note that it is not possible to directly add and link a sub-unit to a structure; however, a single sub-unit can be encapsulated within a structure and then linked.
 
 **Parameters:**  
-- `gid (GraphID)`: An existing graph in the world.
-- `name (structName)`: A new unique name for this structure.
+- `gid (GraphID)`: The identifier of an existing graph in the world to which the new structure is to be associated.
+- `name (structName)`: A unique name to identify this new structure.
 
 **Return Value:**  
-Returns a `GraphID` that represents the unique graph identifier for the newly added structure.
+Returns a new `GraphID`, which serves as a unique identifier for the newly added structure.
 
 **Exceptions:**  
-Raises `SEBException` if:
-- There are bad symbols in the `structName`.
-- The supplied `gid` is not valid.
-- The `name` already exists in the world.
+- Throws `SEBException` if the `name` contains invalid symbols.
+- Throws `SEBException` if the provided `gid` is not a valid graph identifier.
+- Throws `SEBException` if the `name` already exists in the world.
+- In the event of an exception, additional call stack information is appended before re-throwing the exception.
 
----
-
----
-
-### `GraphID World::Add(string oldname, string newname)`
-
-**Description:**  
-Adds a structure based on a name, which can be the name of an existing sub-unit or structure.
-
-**Parameters:**  
-- `oldname (string)`: The name of an existing sub-unit or structure.
-- `newname (string)`: A new unique name for this structure.
-
-**Return Value:**  
-Returns a `GraphID` that represents the unique graph identifier for the newly added structure based on the old name.
-
-**Exceptions:**  
-Raises `SEBException` if there's an issue with adding the structure using the given names.
-
+**Implementation Details:**  
+- The function validates the `name` and `gid` using `GLEX->testnamestring` and `testGraphID`, respectively.
+- It checks if the `name` is already in use in the world.
+- Creates a new `Structure` object with the provided `name`, `gid`, and `GLEX`.
+- Increments the `totalNumberofGraphs`.
+- Updates `subGraphs`, `nameCatalog`, and `typeCatalog` with the new structure's information.
+- The function concludes by returning the `GraphID` of the newly created structure.
 ---
 
 ---
@@ -192,6 +204,27 @@ Raises `SEBException` if:
 - The provided reference points aren't valid for their respective sub-units.
 - Necessary specifications for distributed reference points aren't provided.
 
+---
+---
+### `GraphID World::Link(string subtype, refPoint newr, refPoint oldr, string tag)`
+
+**Description:**  
+This helper function is specifically designed for linking a new sub-unit, created with a specified `subtype`, to another existing sub-unit in the 'World'. It simplifies the linking process by handling the creation of the sub-unit and then establishing a connection between the new and existing sub-units using designated reference points. The function is restricted to linking sub-units only and does not facilitate direct linking to structures. 
+
+**Parameters:**  
+- `subtype (string)`: The type of the new sub-unit to be created.
+- `newr (refPoint)`: The reference point on the newly created sub-unit.
+- `oldr (refPoint)`: The reference point on the existing sub-unit in the world.
+- `tag (string)`: An optional tag for additional identification of the new sub-unit.
+
+**Return Value:**  
+Returns a `GraphID`, indicating the identifier of the graph to which the new sub-unit is linked.
+
+**Implementation Details:**  
+- Initiates by creating a new sub-unit of the given `subtype` using the `CreateSubunit` function.
+- Proceeds to link this newly created sub-unit to an existing sub-unit, identified by `oldr`, using the `Link` method.
+- The original `Link` method is responsible for all validations and the establishment of the connection between the new and existing sub-units.
+- The function concludes by returning the `GraphID` associated with the established link.
 ---
 ---
 
