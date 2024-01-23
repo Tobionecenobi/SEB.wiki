@@ -766,6 +766,205 @@ Returns a GiNaC expression (`ex` object) representing the sigma mean square dist
 - This calculation of $\sigma\text{ }MSD $ provides insights into the distribution of distances squared (mean square distance) relative to the reference point, scaled by the factor $\sigma$. It is a vital metric in scattering analysis, revealing information about the spatial arrangement and size distribution within the structure or sub-unit at the given reference point.
 ---
 ---
+### `ex World::SMSD_ref2ref(refPoint r1, refPoint r2, int depth)`
+
+**Description:**  
+`World::SMSD_ref2ref` is a function intended for calculating the Sigma Mean Square Distance (SMSD) between two reference points, `r1` and `r2`, within a structure. This computation is particularly useful in scattering analysis, providing insights into the spatial relationships and distances between points within a structure. The function computes the SMSD based on the phase factor between the two reference points, using the `GUINIER` representation and focusing on the second-order term in the series expansion of the phase factor.
+
+**Parameters:**  
+- `r1 (refPoint)`: The first reference point in the structure.
+- `r2 (refPoint)`: The second reference point in the structure.
+- `depth (int)`: Specifies the depth at which the calculation is performed.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) representing the SMSD between the two reference points. This value is calculated from the coefficient of the $q^2$ term in the series expansion of the phase factor, multiplied by -6 because....
+
+**Implementation Details:**  
+- The function begins by retrieving the symbol `q` from `GLEX`, a global lexical environment for symbolic computation.
+- It then calculates the phase factor between `r1` and `r2` at the specified depth, using the `GUINIER` representation. This phase factor is expanded as a power series in `q`.
+- The SMSD is derived from the coefficient of the $q^2$ term in this expansion. In the context of the Guinier approximation, this coefficient directly relates to the mean square distance between the two reference points.
+- By multiplying the coefficient by -6, the function adjusts for the specific mathematical formulation of the mean square distance in the context of scattering analysis.
+- This SMSD value is a critical parameter in characterizing the structural and spatial properties of the system under study, especially in understanding how different reference points within the structure are spatially related to each other.
+---
+---
+### `ex World::Count(refPoint ref, int depth)`
+
+**Description:**  
+The `World::Count` function is designed to calculate a quantity related to the form factor amplitude for a specified reference point within a structure, using a specific representation denoted as `ONE`. This function utilizes the `FormFactorAmplitude_Unnormalized` method, indicating that the computation is focused on an unnormalized form factor amplitude, but with the simplification that all variables and coefficients are treated as unity (1). This approach can be particularly useful for counting or estimating the number of entities or components associated with the given reference point at a specified depth.
+
+**Parameters:**  
+- `ref (refPoint)`: The reference point for which the count or quantity is to be calculated.
+- `depth (int)`: Specifies the depth at which the calculation is performed. This parameter controls the level of detail or complexity in the analysis.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) representing the calculated quantity for the specified reference point. The calculation is based on an unnormalized form factor amplitude approach, with all variables and coefficients simplified to one (1).
+
+**Implementation Details:**  
+- The function leverages the `FormFactorAmplitude_Unnormalized` method, passing `ref`, `depth`, and `ONE` as parameters.
+- The use of `ONE` as the variable form implies a simplified calculation where the detailed numerical aspects of the form factor amplitude are not the focus, and instead, a counting or estimation approach is employed.
+- This method can be particularly advantageous in scenarios where a straightforward count or estimate of structural components or entities at a particular reference point is more relevant than a detailed, variable-specific form factor amplitude. Such applications might include basic structural analysis, educational settings, or initial stages of more complex analyses where a general understanding of the quantity or density of components is sought.
+---
+---
+### `ex World::CountPairs(string name, int depth)`
+
+**Description:**  
+The function `World::CountPairs` is designed to estimate the number of pairs or interactions within a specified structure or sub-unit, represented by the name parameter. This calculation uses an unnormalized form factor approach with a simplification, denoted by `ONE`, implying that all variables and coefficients in the computation are treated as unity. This method is particularly useful for providing a straightforward count or estimation of pair interactions or relationships at a certain level of detail within the structure.
+
+**Parameters:**  
+- `name (string)`: The identifier of the structure or sub-unit for which the pair count is to be calculated. This name is crucial for selecting the specific entity within the overall structure.
+- `depth (int)`: Specifies the depth at which the calculation is performed. The depth parameter influences the granularity or level of detail in the estimation of pairs.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) representing the estimated number of pairs or interactions within the specified structure or sub-unit. The calculation is based on an unnormalized form factor approach, where all variables and coefficients are simplified to one (1).
+
+**Implementation Details:**  
+- The function utilizes `FormFactor_Unnormalized`, passing `name`, `depth`, and `ONE` as parameters.
+- By employing `ONE` as the variable form, the function simplifies the typical form factor amplitude calculation to focus on counting or estimating interactions or pairs, rather than performing a detailed, variable-specific computation.
+- This method is particularly advantageous for structural analysis scenarios where a basic understanding of the density or number of interactions within a structure is more relevant than the specific numerical details of the form factor amplitude. Such applications might include preliminary analysis phases, educational purposes, or foundational studies where a general overview of structural interactions is required.
+---
+---
+### `bool World::hasName(string n)`
+
+**Description:**  
+The `World::hasName` function is a simple yet essential utility within the `World` class. Its primary purpose is to check if a given name (typically representing a structure, sub-unit, or reference point) exists within the `nameCatalog`, a data structure that maintains a record of names and their corresponding entities in the world.
+
+**Parameters:**  
+- `n (string)`: The name to be checked within the `nameCatalog`.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if the name `n` exists in the `nameCatalog`.
+- `false` if the name `n` is not found in the `nameCatalog`.
+
+**Implementation Details:**  
+- The function performs a search in the `nameCatalog` for the provided name `n`.
+- It uses the `find` method of the associative container, which efficiently searches for the key `n`.
+- The comparison `nameCatalog.find(n) != nameCatalog.end()` checks whether the iterator returned by `find` is not the end iterator of the `nameCatalog`. In associative containers like maps, `find` returns an iterator to the end of the container if the key is not found.
+- This function is a crucial part of the `World` class's interface, allowing for quick and efficient checks for the existence of names, which can represent various entities or components within the modeled world. It is especially useful in scenarios where operations depend on the presence or absence of specific named entities in the structure being modeled or analyzed.
+---
+---
+### `bool World::doesSubgraphContainName(int gid, string n)`
+
+**Description:**  
+The `World::doesSubgraphContainName` function is designed to determine whether a specified name exists within a particular subgraph of the 'World'. This function is part of a system that likely models complex structures or networks, where each subgraph represents a subset or component of the overall structure.
+
+**Parameters:**  
+- `gid (int)`: The identifier of the subgraph in question.
+- `n (string)`: The name to be checked within the specified subgraph.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if the name `n` is found in the subgraph identified by `gid`.
+- `false` if the name `n` is not present in the specified subgraph.
+
+**Exceptions:**  
+- Throws `SEBException` if the specified `gid` (graph ID) does not correspond to a valid subgraph within the 'World'. This ensures that the function operates on a valid and existing subgraph.
+
+**Implementation Details:**  
+- Initially, the function checks the validity of the provided graph ID `gid` using the `testGraphID` method. This step is crucial to ensure that the operations are performed on an existing subgraph.
+- If the graph ID is valid, the function iterates over the elements (identifiers) of the subgraph identified by `gid`, which is accessed from the `subGraphs` data structure.
+- The iteration checks each item within the subgraph against the provided name `n`.
+- If a match is found (where an item in the subgraph equals `n`), the function returns `true`, indicating that the name exists within the subgraph.
+- If no match is found after checking all items, the function returns `false`, indicating that the name is not part of the specified subgraph.
+-This function is particularly useful in systems that require validation or verification of the presence of specific entities or components within certain parts (subgraphs) of a larger structure. It is a vital tool for maintaining the integrity and accuracy of operations that depend on the specific arrangement and composition of subgraphs in the modeled world.
+---
+---
+### `bool World::doesStructureContainName(string parent, string sibling)`
+
+**Description:**  
+The `World::doesStructureContainName` function is designed to check if a given structure, identified by `parent`, contains a specific entity or component, referred to as `sibling`. This function is integral to systems where structures are composed of various sub-units or smaller structures, and there is a need to verify the composition or arrangement of these components. The function checks only one level down from the parent structure, focusing on its immediate children.
+
+**Parameters:**  
+- `parent (string)`: The name of the parent structure in which the presence of the sibling is to be verified.
+- `sibling (string)`: The name of the sibling (structure or sub-unit) whose presence within the parent structure is being checked.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if the sibling is found within the parent structure.
+- `false` if the sibling is not present within the parent structure.
+
+**Exceptions:**  
+- Throws `SEBException` if the `parent` does not refer to a valid structure. This ensures that the function is applied to an actual structure within the 'World'.
+
+**Implementation Details:**  
+- The function first checks if the provided `parent` name refers to a valid structure using the `isStructure` method. This step is crucial to ensure that the operation is performed on an existing structure.
+- If `parent` is a valid structure, the function retrieves the Graph ID (`gid`) of the parent structure using the `getStructure` method, which likely returns an object or data associated with the `parent` structure, including its Graph ID.
+- The function then utilizes `doesSubgraphContainName`, passing the retrieved `gid` and the `sibling` name as parameters. This method checks if the sibling is present in the subgraph (or structure) identified by the Graph ID.
+- The approach of using `doesSubgraphContainName` allows for leveraging existing functionality to check for the presence of the sibling within the immediate children of the parent structure, thus maintaining efficiency and consistency in the system's operations.
+- This function is especially useful in hierarchical or complex structures where understanding the relationship and composition of various components is essential for accurate modeling, analysis, or navigation within the system.
+---
+---
+### `GraphID World::getGraphID(string name)`
+
+**Description:**  
+The `World::getGraphID` function is designed to retrieve the Graph ID (`GraphID`) associated with a unique name of a sub-unit or a subgraph within the 'World' structure. This function is crucial for identifying and referencing specific subgraphs or sub-units based on their unique names. It is important to note that the function expects a direct sub-unit or structure name and does not handle compound names like `structure:sub-unit`.
+
+**Parameters:**  
+- `name (string)`: The unique name of the sub-unit or structure for which the Graph ID is to be retrieved.
+
+**Return Value:**  
+Returns a `GraphID`, which is the identifier associated with the specified name in the 'World' structure.
+
+**Exceptions:**  
+- Throws `SEBException` if the specified name contains a colon (`:`). This exception ensures that the name provided is a direct reference to a sub-unit or structure, not a compound or nested name.
+- Throws `SEBException` if the specified name is not found in any sub-graph within the 'World'. This ensures that the function operates on valid and existing entities within the system.
+
+**Implementation Details:**  
+- The function begins by checking if the provided name contains a colon (`:`), indicating an invalid format for this specific lookup operation.
+- It then iterates through the `subGraphs` associative container (likely a map or similar data structure), which holds the relationships between Graph IDs and the names of sub-units or structures.
+- For each subgraph, the function iterates through the names associated with it.
+- If a match is found (where a name in the subgraph matches the provided `name`), the function returns the Graph ID (`GraphID`) of that subgraph.
+- If no match is found after checking all subgraphs, the function raises an exception, indicating that the specified name does not exist within the 'World'.
+
+This function is integral for navigation and reference within complex structures where entities are identified and accessed based on their unique names. It is particularly useful in systems where accurate identification and linkage of various components are essential for the integrity and functionality of the model or analysis.
+---
+---
+### `GraphID World::getGraphID(SubUnit *s)`
+
+**Description:**  
+The `World::getGraphID` function, in this overload, is designed to retrieve the Graph ID (`GraphID`) for a given `SubUnit` object within the 'World' structure. It provides a convenient way to obtain the Graph ID associated with a `SubUnit` by utilizing its name. This method is particularly useful in scenarios where the `SubUnit` object is readily available, and the corresponding Graph ID needs to be identified.
+
+**Parameters:**  
+- `s (SubUnit*)`: A pointer to the `SubUnit` object for which the Graph ID is to be retrieved.
+
+**Return Value:**  
+Returns a `GraphID`, which is the identifier associated with the `SubUnit` specified by the pointer `s`.
+
+**Implementation Details:**  
+- The function begins by calling the `getName` method on the `SubUnit` object pointed to by `s`. This method retrieves the name of the `SubUnit`.
+- It then calls the previously defined `getGraphID` function, passing the name of the `SubUnit`. This overloaded version of `getGraphID` performs the lookup based on the name of the sub-unit or structure.
+- The `getGraphID` function with the string argument handles the task of searching through the `subGraphs` to find the matching Graph ID for the given name.
+- This approach leverages the functionality of the existing `getGraphID` method, ensuring consistency and reducing code duplication. It abstracts away the details of the lookup process, providing a straightforward interface to obtain the Graph ID from a `SubUnit` object.
+
+This function is a key part of the interface of the `World` class, allowing for efficient and reliable retrieval of Graph IDs based on `SubUnit` objects. It is especially useful in complex structures or systems where navigating and referencing entities based on their object instances is common.
+---
+---
+### `GraphID World::getGraphID(Structure *s)`
+
+**Description:**  
+The `World::getGraphID` function, when overloaded for a `Structure` object, is designed to retrieve the Graph ID (`GraphID`) associated with a specific `Structure` within the 'World' structure. Similar to its counterpart for `SubUnit`, this version of the function simplifies the process of obtaining the Graph ID for a `Structure` by using its name. It is particularly useful when a `Structure` object is available, and there's a need to find the corresponding Graph ID in the larger context of the 'World'.
+
+**Parameters:**  
+- `s (Structure*)`: A pointer to the `Structure` object for which the Graph ID is to be retrieved.
+
+**Return Value:**  
+Returns a `GraphID`, which is the identifier associated with the `Structure` specified by the pointer `s`.
+
+**Implementation Details:**  
+- The function calls the `getName` method on the `Structure` object pointed to by `s` to obtain the name of the `Structure`.
+- It then utilizes the previously defined `getGraphID` function, passing the name of the `Structure`. This approach ensures that the method for retrieving the Graph ID is consistent regardless of whether the entity is a sub-unit or a structure.
+- The string-based `getGraphID` function performs the necessary lookup, searching through the `subGraphs` data structure to find the Graph ID that corresponds to the name of the structure.
+- By leveraging the existing `getGraphID` method, this function provides a streamlined and consistent interface for obtaining Graph IDs from `Structure` objects, minimizing code redundancy and maintaining coherence in the class's functionality.
+
+This function plays an essential role in the `World` class's interface, facilitating easy and accurate access to Graph IDs based on `Structure` objects. It is invaluable in systems where complex structures are modeled, and quick reference to their Graph IDs is frequently required for various operations and analyses.
+---
+---
+
+---
+---
+
+---
+---
 
 ---
 ---
