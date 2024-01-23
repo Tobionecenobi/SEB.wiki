@@ -472,15 +472,20 @@ Returns an `ex` (GiNaC expression) object representing the unnormalized form fac
 ### `ex World::PhaseFactorX(refPoint r1, refPoint r2, int depth)`
 
 **Description:**  
-Provides a user front end for generating the phase factor between two given reference points. In this version, variables within the equation are substituted with the symbol \( x \) using the `XVAR` representation.
+`World::PhaseFactorX` is a function in a C++ context, likely using the GiNaC library for symbolic computation. This function computes the phase factor between two reference points within the same structure, using a specific variable form represented by `XVAR`. Essentially, it's a convenience function that wraps around the `PhaseFactor` method, automatically setting the variable form to `XVAR`, which signifies the use of the variable "x" in the symbolic expressions.
 
 **Parameters:**  
-- `r1 (refPoint)`: The first reference point.
-- `r2 (refPoint)`: The second reference point.
-- `depth (int)`: Specifies the depth at which the phase factor should be considered.
+- `r1 (refPoint)`: The first reference point in the structure.
+- `r2 (refPoint)`: The second reference point in the structure.
+- `depth (int)`: The depth at which the phase factor is to be calculated.
 
 **Return Value:**  
-Returns an `ex` that represents the phase factor between the specified reference points, where variables in the equation are represented by the symbol \( x \).
+Returns a GiNaC expression (`ex` object) that symbolizes the phase factor calculated between `r1` and `r2` at the specified depth, utilizing "x" as the variable in the calculation.
+
+**Implementation Details:**  
+- The function primarily serves as a wrapper for `PhaseFactor`, simplifying its usage by pre-setting the variable form to `XVAR`.
+- The use of `XVAR` indicates that in the resulting symbolic expression, "x" is the variable representing specific physical or mathematical quantities, like distance measures, in the computation of the phase factor.
+- This function streamlines the process of computing phase factors when "x" is the desired variable, making the interface more user-friendly and specific to certain types of calculations.
 
 ---
 ---
@@ -488,15 +493,21 @@ Returns an `ex` that represents the phase factor between the specified reference
 ### `ex World::PhaseFactorGeneric(refPoint r1, refPoint r2, int depth)`
 
 **Description:**  
-Provides a user front end for generating the phase factor between two given reference points. In this version, the whole equation is substituted with the symbol \( \psi \) using the `GENERIC` representation. Both `r1` and `r2` should start at the same level in the structure, and thus share the same prefix.
+This function is a user interface for generating the phase factor between two reference points, `r1` and `r2`, within the same structure in the 'World'. The function distinguishes itself by using the `GENERIC` representation, where the entire phase factor equation is symbolized as \( \psi \). This representation is particularly useful when the specific details of the phase factor calculation are abstracted or represented generically.
 
 **Parameters:**  
-- `r1 (refPoint)`: The first reference point.
-- `r2 (refPoint)`: The second reference point.
-- `depth (int)`: Specifies the depth at which the phase factor should be considered.
+- `r1 (refPoint)`: The first reference point in the structure.
+- `r2 (refPoint)`: The second reference point in the structure.
+- `depth (int)`: The depth at which the phase factor is to be calculated.
 
 **Return Value:**  
-Returns an `ex` that represents the phase factor between the specified reference points, where the entire equation is represented by the symbol $\psi$ in the `GENERIC` representation.
+Returns a GiNaC expression (`ex` object) representing the phase factor between `r1` and `r2`. In this `GENERIC` representation, the phase factor is symbolized by \( \psi \), abstracting the specific computational details.
+
+**Implementation Details:**  
+- The function acts as a wrapper for `PhaseFactor`, automatically setting the variable form to `GENERIC`.
+- The `GENERIC` form implies a high-level or abstract representation of the phase factor calculation, suitable for contexts where the specifics of the calculation are not as crucial as the conceptual representation.
+- By using \( \psi \) to symbolize the phase factor, the function provides a simplified or generalized view of the relationship between the two reference points.
+- This approach can be particularly useful for providing an overview or a simplified representation in complex structural analyses where detailed symbolic expressions might be overly complex or unnecessary. Mainly when debugging the use of SEB.
 
 ---
 ---
@@ -504,14 +515,19 @@ Returns an `ex` that represents the phase factor between the specified reference
 ### `ex World::FormFactorAmplitudeX(refPoint ref, int depth)`
 
 **Description:**  
-Provides a user front end for generating form factor amplitudes for a specified reference point. In this version, variables within the equation are substituted with the symbol \( x \) using the `XVAR` representation.
+This function serves as a simplified interface for calculating the form factor amplitude of a specified reference point within the 'World', using a specific variable form denoted by `XVAR`. It acts as a wrapper around the `FormFactorAmplitude` function, automatically setting the variable form to `XVAR`. This setup implies that the function will compute the form factor amplitude with the variable "x" playing a significant role in the GiNaC expression.
 
 **Parameters:**  
-- `ref (refPoint)`: The reference point for which the form factor amplitude is generated.
-- `depth (int)`: Specifies the depth at which the form factor amplitude should be considered.
+- `ref (refPoint)`: The reference point for which the form factor amplitude is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
 
 **Return Value:**  
-Returns an `ex` that represents the form factor amplitude for the specified reference point, where variables in the equation are represented by the symbol \( x \).
+Returns a GiNaC expression (`ex` object) representing the form factor amplitude for the specified reference point, calculated at the given depth with the variable form set to `XVAR`.
+
+**Implementation Details:**  
+- The function utilizes `FormFactorAmplitude`, passing `ref`, `depth`, and `XVAR` as parameters.
+- `XVAR` indicates that the symbolic calculations within the GiNaC framework will specifically use "x" as the variable.
+- This function provides a convenient and streamlined way to compute form factor amplitudes when "x" is the desired variable in the computation, especially useful in scenarios where the variable "x" has a particular physical or mathematical significance.
 
 ---
 ---
@@ -527,6 +543,12 @@ Provides a user front end for generating form factor amplitudes for a specified 
 
 **Return Value:**  
 Returns an `ex` that represents the form factor amplitude for the specified reference point, with the whole equation represented by the symbol "A".
+### `ex World::FormFactorAmplitudeGeneric(refPoint ref, int depth)`
+
+**Implementation Details:**  
+- The function leverages `FormFactorAmplitude`, passing the arguments `ref`, `depth`, and `GENERIC` for the variable form.
+- The use of `GENERIC` implies that the resulting symbolic expression will not focus on specific variables or detailed mathematical relationships, but rather on a more abstract or generalized representation of the form factor amplitude.
+- This function is particularly useful in contexts where the overall concept or pattern of the form factor amplitude is more important than the precise mathematical expression, such as in high-level structural analyses or educational settings where the focus is on conceptual understanding.
 
 ---
 ---
@@ -534,14 +556,19 @@ Returns an `ex` that represents the form factor amplitude for the specified refe
 ### `ex World::FormFactorAmplitudeX_Unnormalized(refPoint ref, int depth)`
 
 **Description:**  
-Provides a user front end for generating unnormalized form factor amplitudes for a specified reference point using the `XVAR` representation. In this version, the variables in the whole equation are substituted with an "x".
+This function provides a user interface for calculating the unnormalized form factor amplitude for a given reference point within a structure, using a specific variable form represented by `XVAR`. It is a wrapper around the `FormFactorAmplitude_Unnormalized` function, automatically setting the variable form to `XVAR`. This indicates that the calculations within the GiNaC expression will use "x" as the primary variable, and the result will not be normalized.
 
 **Parameters:**  
-- `ref (refPoint)`: The reference point for which the unnormalized form factor amplitude is generated.
-- `depth (int)`: Specifies the depth at which the form factor amplitude should be considered.
+- `ref (refPoint)`: The reference point for which the unnormalized form factor amplitude is to be calculated.
+- `depth (int)`: The depth at which the calculation is performed.
 
 **Return Value:**  
-Returns an `ex` that represents the unnormalized form factor amplitude for the specified reference point, with all variables in the equation represented by the symbol "x".
+Returns a GiNaC expression (`ex` object) that represents the unnormalized form factor amplitude for the specified reference point, computed at the given depth with "x" as the variable in the calculation.
+
+**Implementation Details:**  
+- The function utilizes `FormFactorAmplitude_Unnormalized`, passing `ref`, `depth`, and `XVAR` as parameters.
+- By using `XVAR`, the function specifies that "x" is the variable in the symbolic expression, adapting the computation to scenarios where "x" represents specific physical or mathematical quantities.
+- This version of the function does not normalize the result, making it suitable for applications where unnormalized amplitudes are required or preferred for further calculations or analyses.
 
 ---
 ---
@@ -558,20 +585,30 @@ Provides a user front end for generating unnormalized form factor amplitudes for
 **Return Value:**  
 Returns an `ex` that represents the unnormalized form factor amplitude for the specified reference point, with all variables in the equation represented by the symbol "A".
 
+**Implementation Details:**  
+- The function calls `FormFactorAmplitude_Unnormalized`, passing `ref`, `depth`, and `GENERIC` as parameters.
+- The use of `GENERIC` as the variable form means that the function provides a high-level or abstract calculation of the form factor amplitude, rather than delving into detailed, variable-specific computations.
+- This approach is useful in scenarios where a simplified or generalized understanding of the form factor amplitude is more relevant than a precise, variable-laden symbolic expression. It can be particularly beneficial in educational contexts, overview presentations, or initial stages of structural analysis where the focus is on broad patterns or concepts.
+
 ---
 ---
 
 ### `ex World::FormFactorAmplitude_Normalization(refPoint ref, int depth)`
 
 **Description:**  
-Provides a user front end for generating the normalization factor of the form factor amplitude for a specified reference point. This uses the `BETA` representation to weight everything by beta factors, but the result is unnormalized.
+The `World::FormFactorAmplitude_Normalization` function is designed to compute the normalization factor $\frac{1}{(\beta_1 + \beta_2 + ... + \beta_n)}$ for the form factor amplitude of a specified reference point within a structure. It calculates this using the `BETA` representation, where the form factor amplitude is weighted by beta factors. However, unlike some other form factor amplitude calculations, this result is unnormalized, providing the raw beta-weighted amplitude.
 
 **Parameters:**  
-- `ref (refPoint)`: The reference point for which the normalization factor of the form factor amplitude is generated.
-- `depth (int)`: Specifies the depth at which the normalization should be considered.
+- `ref (refPoint)`: The reference point for which the normalization factor of the form factor amplitude is to be calculated.
+- `depth (int)`: The depth at which the normalization factor is to be considered.
 
 **Return Value:**  
-Returns an `ex` that represents the beta-weighted but unnormalized form factor amplitude for the specified reference point.
+Returns a GiNaC expression (`ex` object) representing the beta-weighted, yet unnormalized, form factor amplitude for the specified reference point. This expression accounts for the specified depth and uses the beta factors as the weighting mechanism.
+
+**Implementation Details:**  
+- The function is a specialized use of `FormFactorAmplitude_Unnormalized`, specifically tailored for calculating the normalization factor.
+- By setting the variable form to `BETA`, it ensures that the form factor amplitude is computed with beta weighting, which is a common approach in many physical and structural analyses.
+- This function is particularly useful in scenarios where the beta-weighted amplitude is required without the normalization step, allowing for further customized manipulation or analysis of the amplitude in subsequent calculations or evaluations.
 
 ---
 ---
@@ -579,14 +616,19 @@ Returns an `ex` that represents the beta-weighted but unnormalized form factor a
 ### `ex World::FormFactorX(string name, int depth)`
 
 **Description:**  
-Provides a user front end for generating form factors for a specified structure or sub-unit using the `XVAR` representation. All variables within the equation are substituted with an \( x \).
+The `World::FormFactorX` function is tailored to generate form factors for a specified structure or sub-unit, utilizing the `XVAR` representation in its calculations. In this context, `XVAR` indicates that all variables within the equation are substituted with an \( x \), providing a unified and simplified variable representation in the resulting form factor expression.
 
 **Parameters:**  
-- `name (string)`: The name of the structure or sub-unit for which the form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered.
+- `name (string)`: The name of the structure or sub-unit for which the form factor is to be calculated. This identifier is used to select the specific entity within the larger structure for analysis.
+- `depth (int)`: Specifies the depth at which the form factor calculation is to be performed. Depth in this context can refer to the level of detail or complexity in the structural analysis.
 
 **Return Value:**  
-Returns an `ex` that represents the form factor for the specified structure or sub-unit, where all variables are represented by \( x \).
+Returns a GiNaC expression (`ex` object) representing the form factor for the named structure or sub-unit. In this expression, all variables are represented by \( x \), adhering to the `XVAR` representation method. This standardized variable approach can simplify the expression and make it more manageable for certain types of symbolic or computational analyses.
+
+**Implementation Details:**  
+- The function acts as a wrapper around the more general `FormFactor` function, specifying `XVAR` as the variable form.
+- By explicitly using `XVAR`, the function ensures that the symbolic calculations and representations within the form factor are uniformly based on the variable \( x \).
+- This method is particularly useful in situations where a consistent variable representation is needed, such as in certain types of mathematical modeling, simulations, or when simplifying expressions for educational or presentation purposes.
 
 ---
 ---
@@ -594,14 +636,19 @@ Returns an `ex` that represents the form factor for the specified structure or s
 ### `ex World::FormFactorGeneric(string name, int depth)`
 
 **Description:**  
-Provides a user front end for generating form factors for a specified structure or sub-unit using the `GENERIC` representation. The entire equation is substituted with an \( F \).
+`World::FormFactorGeneric` is a function designed to calculate form factors for a given structure or sub-unit, using the `GENERIC` representation. In this context, the `GENERIC` representation simplifies the equation by substituting the entire computation with a symbolic representation, denoted by \( F \). This approach is particularly useful for abstracting the complexities of the form factor calculations into a more manageable and conceptual symbol.
 
 **Parameters:**  
-- `name (string)`: The name of the structure or sub-unit for which the form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered.
+- `name (string)`: The identifier of the structure or sub-unit for which the form factor is to be calculated. This name is used to specify the particular entity within the structural model.
+- `depth (int)`: Indicates the level of detail or complexity at which the form factor is calculated. The depth parameter helps in fine-tuning the granularity of the analysis.
 
 **Return Value:**  
-Returns an `ex` that represents the form factor for the specified structure or sub-unit, where the entire equation is represented by \( F \).
+Returns a GiNaC expression (`ex` object) representing the form factor for the specified structure or sub-unit. In this expression, the entire equation is symbolized by \( F \), aligning with the `GENERIC` representation. This symbolic representation provides a simplified view of the form factor calculation, focusing on the conceptual aspect rather than the intricate details of the computation.
+
+**Implementation Details:**  
+- The function acts as a wrapper around the `FormFactor` method, with `GENERIC` specified as the variable form.
+- The use of `GENERIC` ensures that the calculation outputs a generalized symbolic representation, making it suitable for scenarios where a high-level understanding or presentation of the form factor is required.
+- This method can be particularly advantageous in educational contexts or in preliminary stages of analysis, where the focus is on understanding the overall behavior or pattern of the form factor rather than delving into specific computational details.
 
 ---
 ---
@@ -621,36 +668,112 @@ Returns an `ex` that represents the unnormalized form factor for the specified s
 ---
 ---
 
+### `ex World::FormFactorX_Unnormalized(string name, int depth)`
+
+**Description:**  
+`World::FormFactorX_Unnormalized` is a function tailored for computing unnormalized form factors for a specified structure or sub-unit, employing the `XVAR` representation. This representation signifies that all variables within the equation are replaced with \( x \), providing a unified variable approach in the calculation. This function is particularly useful for cases where the form factors are required in an unnormalized state for further analysis or specific computational purposes.
+
+**Parameters:**  
+- `name (string)`: Identifies the structure or sub-unit for which the form factor is to be calculated. This name is essential for selecting the appropriate entity within the model or system.
+- `depth (int)`: Determines the level of detail or complexity at which the form factor calculation is conducted. Depth plays a crucial role in defining the granularity of the analysis.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) that represents the unnormalized form factor for the designated structure or sub-unit. In this expression, all variables are replaced by \( x \), adhering to the `XVAR` representation. This standardized approach simplifies the variable aspect of the form factor calculation, making it more straightforward for certain types of analyses or symbolic manipulations.
+
+**Implementation Details:**  
+- The function acts as a wrapper around the `FormFactor_Unnormalized` method, specifying `XVAR` as the variable form.
+- By explicitly using `XVAR`, the function ensures that the symbolic computations within the form factor are consistently based on the variable \( x \).
+- This method is advantageous in scenarios where a consistent variable representation is desired, particularly in mathematical modeling or simulations where "x" holds specific significance or in situations where simplifying the expression for clarity is beneficial.
+---
+---
 ### `ex World::FormFactorGeneric_Unnormalized(string name, int depth)`
 
 **Description:**  
-Provides a user front end for generating unnormalized form factors for a specified structure or sub-unit using the `GENERIC` representation. In this method, the entire equation is substituted with \( F \).
+`World::FormFactorGeneric_Unnormalized` is a function tailored to compute unnormalized form factors for a designated structure or sub-unit, employing a `GENERIC` representation. In this context, the `GENERIC` representation simplifies the equation by abstracting the entire computation into a symbolic form, denoted by \( F \). This approach is useful for representing the form factor in a more conceptual and generalized manner, especially beneficial in high-level analyses or educational settings where the focus is on the overarching behavior rather than the detailed computational aspects.
 
 **Parameters:**  
-- `name (string)`: The name of the structure or sub-unit for which the unnormalized form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered.
+- `name (string)`: The identifier of the structure or sub-unit for which the unnormalized form factor is to be calculated. This name is critical in selecting the specific entity within the structural model.
+- `depth (int)`: The level of detail or complexity at which the form factor is calculated. The depth parameter helps in fine-tuning the granularity of the analysis.
 
 **Return Value:**  
-Returns an `ex` that represents the unnormalized form factor for the specified structure or sub-unit with the whole equation represented by \( F \).
+Returns a GiNaC expression (`ex` object) representing the unnormalized form factor for the specified structure or sub-unit. In this expression, the entire computational aspect is symbolized by \( F \), adhering to the `GENERIC` representation. This symbolic representation provides a high-level view of the form factor, focusing on the conceptual aspect rather than the intricate computational details.
 
+**Implementation Details:**  
+- The function serves as a wrapper around the `FormFactor_Unnormalized` method, with `GENERIC` specified as the variable form.
+- The use of `GENERIC` ensures that the calculation outputs a generalized symbolic representation, making it suitable for scenarios where a high-level understanding or presentation of the form factor is required.
+- This method is particularly advantageous in educational contexts or in the preliminary stages of analysis, where the focus is on understanding the overall behavior or pattern of the form factor rather than delving into specific computational details.
 ---
 ---
 
 ### `ex World::FormFactor_Normalization(string name, int depth)`
 
 **Description:**  
-Provides a user front end for generating normalization form factors for a specified structure or sub-unit using the `BETA` representation.
+The `World::FormFactor_Normalization` function is designed to calculate the normalization form factors for a specified structure or sub-unit, using the `BETA` representation. This method involves weighting the form factor calculations by beta factors, denoted as \( \beta \). The normalization factor in this context is defined as \( \frac{1}{(\beta_1^2 + \beta_2^2 + ... + \beta_n^2)} \), where \( \beta_i \) are the individual beta factors associated with different components or aspects of the structure or sub-unit.
 
 **Parameters:**  
-- `name (string)`: The name of the structure or sub-unit for which the normalization form factor is generated.
-- `depth (int)`: Specifies the depth at which the form factor should be considered.
+- `name (string)`: Identifies the structure or sub-unit for which the normalization form factor is to be calculated. This name is crucial for selecting the specific entity within the structural model.
+- `depth (int)`: Specifies the level of detail or complexity at which the normalization form factor is considered. The depth parameter plays a key role in defining the granularity of the analysis.
 
 **Return Value:**  
-Returns an `ex` that represents the normalization form factor for the specified structure or sub-unit with respect to the `BETA` weighting.
+Returns a GiNaC expression (`ex` object) representing the normalization form factor for the designated structure or sub-unit. This expression is computed with respect to the `BETA` weighting, and the normalization factor is determined as per the formula \( \frac{1}{(\beta_1^2 + \beta_2^2 + ... + \beta_n^2)} \).
 
 **Exceptions:**  
-Raises `SEBException` if any internal error occurs, such as invalid structure names, negative depth, or any other inconsistency in the provided parameters.
+- Raises a `SEBException` in case of any internal errors, such as encountering invalid structure names, negative depth values, or other inconsistencies in the parameters provided. These exceptions ensure the robustness and accuracy of the function by handling potential error scenarios.
 
+**Implementation Details:**  
+- The function acts as a wrapper around `FormFactor_Unnormalized`, specifying `BETA` as the variable form. This setup indicates that the computation will utilize beta factors in an unnormalized manner.
+- The focus on beta weighting makes this function particularly relevant in analyses where the relative contributions or influences of different components or aspects of the structure or sub-unit are of interest.
+- The normalization factor, as defined, provides a means to scale the form factor calculations in a way that accounts for the cumulative impact of all beta factors, making it a vital tool in various analytical and computational scenarios.
+---
+---
+### `ex World::RadiusOfGyration2(string name, int depth)`
+
+**Description:**  
+The function `World::RadiusOfGyration2` calculates the radius of gyration squared (\( R_g^2 \)) for a specified structure or sub-unit. This calculation uses the form factor generated using the `GUINIER` representation, which is expanded to extract the coefficients of the power series in terms of the variable `q`. The radius of gyration squared is a key parameter in structural analysis, particularly in the context of polymer physics and molecular biology, as it provides insight into the size and shape of molecules or molecular assemblies.
+
+**Parameters:**  
+- `name (string)`: The name of the structure or sub-unit for which the radius of gyration squared is to be calculated.
+- `depth (int)`: Specifies the depth at which the calculation is performed.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) representing the normalized radius of gyration squared (\( R_g^2 \)) for the specified structure or sub-unit.
+
+**Implementation Details:**  
+- The function first retrieves the symbol `q` from the `GLEX` (presumably a global lexical environment for symbolic computation).
+- It then calculates the unnormalized form factor `F` using `FormFactor_Unnormalized` with the `GUINIER` representation and expands it as a power series in `q`.
+- <span style="color:blue"> In the context of the Guinier approximation, the form factor expansion is given by \( F = (\text{sum}_\beta)^2 - q^2 R_g^2/3 + \cdots \), where \( R_g^2 \) contributions are weighted by beta terms but not normalized.
+- The function calculates the radius of gyration squared (\( R_g^2 \)) by dividing the coefficient of \( q^2 \) by the zeroth coefficient (constant term) and multiplying by -3 to correct the sign and factor. text</span>.
+- This approach to calculating \( R_g^2 \) is particularly useful in scattering studies, where it provides important information about the overall size and distribution of mass within the structure or sub-unit under investigation.
+---
+---
+### `ex World::SMSD_ref2scat(refPoint ref, int depth)`
+
+**Description:**  
+The function `World::SMSD_ref2scat` (Sigma Mean Square Distance relative to a scatterer) computes the sigma mean square distance (\( \sigma_{MSD} \)) for a specific reference point within a structure, based on the `GUINIER` representation. This calculation is crucial for understanding the size and internal structure characteristics in scattering studies. It uses the unnormalized form factor amplitude expanded as a power series in terms of the variable `q`.
+
+**Parameters:**  
+- `ref (refPoint)`: The reference point for which the sigma mean square distance is to be calculated.
+- `depth (int)`: Specifies the depth at which the calculation is performed.
+
+**Return Value:**  
+Returns a GiNaC expression (`ex` object) representing the sigma mean square distance (\( \sigma_{MSD} \)) for the specified reference point.
+
+**Implementation Details:**  
+- The function retrieves the symbol `q` from `GLEX`, a global environment for symbolic computation.
+- It calculates the unnormalized form factor amplitude `A` using `FormFactorAmplitude_Unnormalized` with the `GUINIER` representation and expands it as a power series in `q`.
+- The expansion of the amplitude `A` in the Guinier approximation is given by \( A = (\sum_\beta) - q^2 \langle R^2_{\text{ref}} \rangle \sigma /6 + \cdots \), where \( \langle R^2 \rangle \) contributions are weighted by beta terms but not normalized, and \( \sigma \) is a scaling factor.
+- The sigma mean square distance, \( \sigma_{MSD} \), is calculated by dividing the coefficient of \( q^2 \) by the zeroth coefficient (constant term) and multiplying by -6.
+- This calculation of \( MSD \) provides insights into the distribution of distances squared (mean square distance) relative to the reference point, scaled by the factor \( \sigma \). It is a vital metric in scattering analysis, revealing information about the spatial arrangement and size distribution within the structure or sub-unit at the given reference point.
+---
+---
+
+---
+---
+
+---
+---
+
+---
 ---
 
 
