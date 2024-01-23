@@ -915,8 +915,7 @@ Returns a `GraphID`, which is the identifier associated with the specified name 
 - For each subgraph, the function iterates through the names associated with it.
 - If a match is found (where a name in the subgraph matches the provided `name`), the function returns the Graph ID (`GraphID`) of that subgraph.
 - If no match is found after checking all subgraphs, the function raises an exception, indicating that the specified name does not exist within the 'World'.
-
-This function is integral for navigation and reference within complex structures where entities are identified and accessed based on their unique names. It is particularly useful in systems where accurate identification and linkage of various components are essential for the integrity and functionality of the model or analysis.
+- This function is integral for navigation and reference within complex structures where entities are identified and accessed based on their unique names. It is particularly useful in systems where accurate identification and linkage of various components are essential for the integrity and functionality of the model or analysis.
 ---
 ---
 ### `GraphID World::getGraphID(SubUnit *s)`
@@ -935,8 +934,7 @@ Returns a `GraphID`, which is the identifier associated with the `SubUnit` speci
 - It then calls the previously defined `getGraphID` function, passing the name of the `SubUnit`. This overloaded version of `getGraphID` performs the lookup based on the name of the sub-unit or structure.
 - The `getGraphID` function with the string argument handles the task of searching through the `subGraphs` to find the matching Graph ID for the given name.
 - This approach leverages the functionality of the existing `getGraphID` method, ensuring consistency and reducing code duplication. It abstracts away the details of the lookup process, providing a straightforward interface to obtain the Graph ID from a `SubUnit` object.
-
-This function is a key part of the interface of the `World` class, allowing for efficient and reliable retrieval of Graph IDs based on `SubUnit` objects. It is especially useful in complex structures or systems where navigating and referencing entities based on their object instances is common.
+- This function is a key part of the interface of the `World` class, allowing for efficient and reliable retrieval of Graph IDs based on `SubUnit` objects. It is especially useful in complex structures or systems where navigating and referencing entities based on their object instances is common.
 ---
 ---
 ### `GraphID World::getGraphID(Structure *s)`
@@ -955,8 +953,7 @@ Returns a `GraphID`, which is the identifier associated with the `Structure` spe
 - It then utilizes the previously defined `getGraphID` function, passing the name of the `Structure`. This approach ensures that the method for retrieving the Graph ID is consistent regardless of whether the entity is a sub-unit or a structure.
 - The string-based `getGraphID` function performs the necessary lookup, searching through the `subGraphs` data structure to find the Graph ID that corresponds to the name of the structure.
 - By leveraging the existing `getGraphID` method, this function provides a streamlined and consistent interface for obtaining Graph IDs from `Structure` objects, minimizing code redundancy and maintaining coherence in the class's functionality.
-
-This function plays an essential role in the `World` class's interface, facilitating easy and accurate access to Graph IDs based on `Structure` objects. It is invaluable in systems where complex structures are modeled, and quick reference to their Graph IDs is frequently required for various operations and analyses.
+-This function plays an essential role in the `World` class's interface, facilitating easy and accurate access to Graph IDs based on `Structure` objects. It is invaluable in systems where complex structures are modeled, and quick reference to their Graph IDs is frequently required for various operations and analyses.
 ---
 ---
 
