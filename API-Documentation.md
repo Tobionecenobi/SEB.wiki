@@ -729,41 +729,41 @@ Returns a GiNaC expression (`ex` object) representing the normalization form fac
 ### `ex World::RadiusOfGyration2(string name, int depth)`
 
 **Description:**  
-The function `World::RadiusOfGyration2` calculates the radius of gyration squared (\( R_g^2 \)) for a specified structure or sub-unit. This calculation uses the form factor generated using the `GUINIER` representation, which is expanded to extract the coefficients of the power series in terms of the variable `q`. The radius of gyration squared is a key parameter in structural analysis, particularly in the context of polymer physics and molecular biology, as it provides insight into the size and shape of molecules or molecular assemblies.
+The function `World::RadiusOfGyration2` calculates the radius of gyration squared ($R_g^2$) for a specified structure or sub-unit. This calculation uses the form factor generated using the `GUINIER` representation, which is expanded to extract the coefficients of the power series in terms of the variable `q`. The radius of gyration squared is a key parameter in structural analysis, particularly in the context of polymer physics and molecular biology, as it provides insight into the size and shape of molecules or molecular assemblies.
 
 **Parameters:**  
 - `name (string)`: The name of the structure or sub-unit for which the radius of gyration squared is to be calculated.
 - `depth (int)`: Specifies the depth at which the calculation is performed.
 
 **Return Value:**  
-Returns a GiNaC expression (`ex` object) representing the normalized radius of gyration squared (\( R_g^2 \)) for the specified structure or sub-unit.
+Returns a GiNaC expression (`ex` object) representing the normalized radius of gyration squared ($R_g^2$) for the specified structure or sub-unit.
 
 **Implementation Details:**  
 - The function first retrieves the symbol `q` from the `GLEX` (presumably a global lexical environment for symbolic computation).
 - It then calculates the unnormalized form factor `F` using `FormFactor_Unnormalized` with the `GUINIER` representation and expands it as a power series in `q`.
-- <span style="color:blue"> In the context of the Guinier approximation, the form factor expansion is given by \( F = (\text{sum}_\beta)^2 - q^2 R_g^2/3 + \cdots \), where \( R_g^2 \) contributions are weighted by beta terms but not normalized.
-- The function calculates the radius of gyration squared (\( R_g^2 \)) by dividing the coefficient of \( q^2 \) by the zeroth coefficient (constant term) and multiplying by -3 to correct the sign and factor. text</span>.
-- This approach to calculating \( R_g^2 \) is particularly useful in scattering studies, where it provides important information about the overall size and distribution of mass within the structure or sub-unit under investigation.
+- <span style="color:blue"> In the context of the Guinier approximation, the form factor expansion is given by $F = (\text{sum}_\beta)^2 - q^2 R_g^2/3 + \cdots$, where $R_g^2$ contributions are weighted by beta terms but not normalized.
+- The function calculates the radius of gyration squared ($R_g^2$) by dividing the coefficient of $q^2$ by the zeroth coefficient (constant term) and multiplying by -3 to correct the sign and factor. text</span>.
+- This approach to calculating $R_g^2$ is particularly useful in scattering studies, where it provides important information about the overall size and distribution of mass within the structure or sub-unit under investigation.
 ---
 ---
 ### `ex World::SMSD_ref2scat(refPoint ref, int depth)`
 
 **Description:**  
-The function `World::SMSD_ref2scat` (Sigma Mean Square Distance relative to a scatterer) computes the sigma mean square distance (\( \sigma_{MSD} \)) for a specific reference point within a structure, based on the `GUINIER` representation. This calculation is crucial for understanding the size and internal structure characteristics in scattering studies. It uses the unnormalized form factor amplitude expanded as a power series in terms of the variable `q`.
+The function `World::SMSD_ref2scat` (Sigma Mean Square Distance relative to a scatterer) computes the sigma mean square distance ($\sigma\text{ }MSD$) for a specific reference point within a structure, based on the `GUINIER` representation. This calculation is crucial for understanding the size and internal structure characteristics in scattering studies. It uses the unnormalized form factor amplitude expanded as a power series in terms of the variable `q`.
 
 **Parameters:**  
 - `ref (refPoint)`: The reference point for which the sigma mean square distance is to be calculated.
 - `depth (int)`: Specifies the depth at which the calculation is performed.
 
 **Return Value:**  
-Returns a GiNaC expression (`ex` object) representing the sigma mean square distance (\( \sigma_{MSD} \)) for the specified reference point.
+Returns a GiNaC expression (`ex` object) representing the sigma mean square distance ($\sigma\text{ }MSD$) for the specified reference point.
 
 **Implementation Details:**  
 - The function retrieves the symbol `q` from `GLEX`, a global environment for symbolic computation.
 - It calculates the unnormalized form factor amplitude `A` using `FormFactorAmplitude_Unnormalized` with the `GUINIER` representation and expands it as a power series in `q`.
-- The expansion of the amplitude `A` in the Guinier approximation is given by \( A = (\sum_\beta) - q^2 \langle R^2_{\text{ref}} \rangle \sigma /6 + \cdots \), where \( \langle R^2 \rangle \) contributions are weighted by beta terms but not normalized, and \( \sigma \) is a scaling factor.
-- The sigma mean square distance, \( \sigma_{MSD} \), is calculated by dividing the coefficient of \( q^2 \) by the zeroth coefficient (constant term) and multiplying by -6.
-- This calculation of \( MSD \) provides insights into the distribution of distances squared (mean square distance) relative to the reference point, scaled by the factor \( \sigma \). It is a vital metric in scattering analysis, revealing information about the spatial arrangement and size distribution within the structure or sub-unit at the given reference point.
+- The expansion of the amplitude `A` in the Guinier approximation is given by $A = (\sum_\beta) - q^2 \langle R^2_{\text{ref}} \rangle \sigma /6 + \cdots$, where $\langle R^2 \rangle$ contributions are weighted by beta terms but not normalized, and $\sigma$ is a scaling factor.
+- The sigma mean square distance,  $\sigma\text{ }MSD \), is calculated by dividing the coefficient of $q^2$ by the zeroth coefficient (constant term) and multiplying by -6.
+- This calculation of $\sigma\text{ }MSD $ provides insights into the distribution of distances squared (mean square distance) relative to the reference point, scaled by the factor $\sigma$. It is a vital metric in scattering analysis, revealing information about the spatial arrangement and size distribution within the structure or sub-unit at the given reference point.
 ---
 ---
 
