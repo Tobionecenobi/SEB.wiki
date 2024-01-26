@@ -956,19 +956,122 @@ Returns a `GraphID`, which is the identifier associated with the `Structure` spe
 -This function plays an essential role in the `World` class's interface, facilitating easy and accurate access to Graph IDs based on `Structure` objects. It is invaluable in systems where complex structures are modeled, and quick reference to their Graph IDs is frequently required for various operations and analyses.
 ---
 ---
+### `SubUnit* World::getSubunit(string n)`
 
----
----
+**Description:**  
+The `World::getSubunit` function is tailored to retrieve a pointer to a `SubUnit` object based on a unique name provided as input. This function is essential within the context of a system that models complex structures composed of various sub-units. It includes validation to ensure the name corresponds to a known sub-unit and verifies that the associated entity is indeed a sub-unit (general) or a child of a sub-unit (sphere, polymer, rod, etc...).
 
----
----
+**Parameters:**  
+- `n (string)`: The unique name of the sub-unit to be retrieved.
 
----
----
+**Return Value:**  
+Returns a pointer to the `SubUnit` object associated with the specified name `n`.
 
----
----
+**Exceptions:**  
+- Throws `SEBException` if the specified name `n` is not found in the `nameCatalog`, ensuring that operations are performed on existing entities.
+- Throws `SEBException` if the entity associated with the name `n` is not classified as a sub-unit or a child of a sub-unit, maintaining the integrity of the system's structure.
 
+**Implementation Details:**  
+- The function initially checks for the existence of the name `n` within the `nameCatalog` using the `hasName` method. The `nameCatalog` is an associative container mapping names to entity pointers, facilitating the management of the system's various components.
+- If the name `n` exists, the function proceeds to obtain the associated entity pointer from the `nameCatalog`. It uses `reinterpret_cast` to convert the generic pointer type to a `SubUnit*` type, aligning with the expected return type.
+- The function then verifies the type of the entity pointed to by `sptr` by invoking the `getType` method on the `SubUnit` object. This step ensures that the entity is a sub-unit or a child thereof.
+- If the entity's type matches the expected sub-unit classifications, the function returns the `SubUnit` pointer `sptr`. Otherwise, it throws an exception, signaling that the specified name does not correspond to a sub-unit.
+- This function is a critical component of the `World` class, enabling access to specific sub-units within the modeled structure. It ensures that further operations or analyses can be accurately and safely performed on validated sub-units, enhancing the system's reliability and robustness.
+---
+---
+### `Structure* World::getStructure(string n)`
+
+**Description:**  
+The `World::getStructure` function is designed to retrieve a pointer to a `Structure` object based on a unique name provided as input. This function plays a vital role in systems modeling complex structures, where components are organized hierarchically, and precise access to these components is essential. It includes checks to ensure that the provided name corresponds to a known structure and verifies that the associated entity is indeed a structure.
+
+**Parameters:**  
+- `n (string)`: The unique name of the structure to be retrieved.
+
+**Return Value:**  
+Returns a pointer to the `Structure` object associated with the specified name `n`.
+
+**Exceptions:**  
+- Throws `SEBException` if the specified name `n` is not found within the `nameCatalog`, ensuring that only valid structure names are processed.
+- Throws `SEBException` if the entity associated with the name `n` is not a structure, maintaining the integrity of the system's hierarchical organization.
+
+**Implementation Details:**  
+- The function first checks for the existence of the name `n` within the `nameCatalog` using the `hasName` method. The `nameCatalog` is likely an associative container mapping names to entity pointers, facilitating the organization and management of the system's components.
+- If the name `n` exists, the function proceeds to obtain the associated entity pointer from the `nameCatalog`. It uses `reinterpret_cast` to convert the generic pointer type to a `Structure*` type, aligning with the expected return type.
+- The function then verifies the type of the entity pointed to by `sptr` by calling the `getType` method on the `Structure` object. This step ensures that the entity is classified as a structure.
+- If the entity's type confirms it is a structure, the function returns the `Structure` pointer `sptr`. Otherwise, it throws an exception, indicating that the specified name does not refer to a structure.
+- This function is an integral part of the `World` class, allowing for efficient and type-safe access to structures within the modeled world. It ensures that further operations or analyses can be accurately and safely conducted on validated structures, contributing to the reliability and functionality of the system.
+---
+---
+### `bool World::isSubunit(string n)`
+
+**Description:**  
+The `World::isSubunit` function serves as a utility to determine whether a given name corresponds to a sub-unit within the 'World'. This function is essential for distinguishing between different types of entities (such as structures and sub-units) within a complex hierarchical system. It includes a validation step to ensure the name exists within the system and throws an exception if the name is not found.
+
+**Parameters:**  
+- `n (string)`: The name to be checked to determine if it represents a sub-unit.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if the name `n` corresponds to a sub-unit or a child of a sub-unit.
+- `false` otherwise.
+
+**Exceptions:**  
+- Throws `SEBException` if the specified name `n` is not found within the `nameCatalog`. This ensures that the function operates on valid entities.
+
+**Implementation Details:**  
+- The function first checks for the existence of the name `n` within the `nameCatalog` using the `hasName` method. The `nameCatalog` is an associative container that maps names to pointers of entities, such as sub-units and structures.
+- Upon confirming the name's existence, the function retrieves the associated entity pointer from the `nameCatalog`. It does not require casting since the type checking is done through the `getType` method, which is presumably part of a base class or interface (`ABSSubUnit`) implemented by all entities.
+- The function then checks the entity's type using the `getType` method. The type is compared against predefined constants `SUBUNIT` and `SUBUNITCHILD`, which represent possible classifications for sub-units within the system.
+- If the type matches either `SUBUNIT` or `SUBUNITCHILD`, the function returns `true`, indicating that the name refers to a sub-unit. If not, it returns `false`.
+- This function is crucial for operations and analyses that require differentiation between structures and sub-units within the modeled world. It ensures that entities are correctly identified as sub-units before performing sub-unit-specific operations, thereby maintaining the integrity and accuracy of the system's functionality.
+---
+---
+### `bool World::isStructure(string n)`
+
+**Description:**  
+The `World::isStructure` function is a utility method within the `World` class, designed to ascertain whether a given name corresponds to a structure in the hierarchical system being modeled. This function plays a critical role in distinguishing between different entity types (such as structures vs. sub-units) and ensures that operations specific to structures are performed on valid structure entities.
+
+**Parameters:**  
+- `n (string)`: The name to be checked to determine if it represents a structure within the system.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if the name `n` corresponds to a structure.
+- `false` otherwise.
+
+**Exceptions:**  
+- Throws `SEBException` if the specified name `n` does not exist within the `nameCatalog`, ensuring the function operates on existing entities.
+
+**Implementation Details:**  
+- The function initiates by verifying the presence of the name `n` in the `nameCatalog` using the `hasName` method. The `nameCatalog` is an associative container mapping names to pointers of entities, facilitating the management and organization of the system's components.
+- Once the existence of the name is confirmed, the function retrieves the associated entity pointer from the `nameCatalog`.
+- The retrieved pointer is then used to access the entity's type through the `getType` method. This method is part of the `ABSSubUnit` class or interface, which is likely implemented by all entities in the system, including both structures and sub-units.
+- The function compares the entity's type to the predefined constant `STRUCTURE`, representing the classification for structures within the system.
+- If the entity's type matches `STRUCTURE`, the function returns `true`, indicating the name refers to a structure. Otherwise, it returns `false`.
+- This function is crucial for operations and analyses that necessitate the identification of structures within the modeled world. It ensures the accurate classification of entities as structures, thereby enhancing the reliability and specificity of structure-related operations within the system.
+---
+---
+### `bool World::isLinked(refPoint r1, refPoint r2)`
+
+**Description:**  
+The `World::isLinked` function is designed to determine whether two reference points, `r1` and `r2`, are directly linked within the 'World'. This function is essential for understanding the connectivity and relationships between different components or points in the modeled structure. By ensuring reference points are stored and compared in a consistent, sorted order, the function efficiently checks for the existence of a link between the given points.
+
+**Parameters:**  
+- `r1 (refPoint)`: The first reference point in the check for linkage.
+- `r2 (refPoint)`: The second reference point in the check for linkage.
+
+**Return Value:**  
+Returns a boolean value:
+- `true` if there is a direct link between `r1` and `r2`.
+- `false` otherwise.
+
+**Implementation Details:**  
+- The function begins by ensuring that the reference points are in a consistent order, specifically alphabetically sorted. This standardization simplifies the search process by maintaining a predictable order in which links are stored and checked. If `r2` is lexicographically smaller than `r1`, the function swaps their values to maintain this order.
+- It then iterates through the `links` container, which presumably holds pairs of linked reference points. Each pair in this container represents a direct link between two points in the 'World'.
+- During iteration, the function checks each pair (`link`) to see if it matches the ordered pair (`r1`, `r2`). The comparison is made first against the alphabetically first point (`r1`) and then against the second point (`r2`).
+- If a matching pair is found, indicating a direct link between `r1` and `r2`, the function returns `true`.
+- If no such pair is found after checking all entries in the `links` container, the function concludes that there is no direct link between `r1` and `r2` and returns `false`.
+- This function is a key component of the `World` class, enabling the analysis of connectivity and relationships between points within the modeled structure. It is particularly useful in scenarios where understanding the direct interactions or connections between components is crucial for the analysis or navigation of the structure.
 ---
 ---
 
