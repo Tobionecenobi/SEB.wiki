@@ -739,7 +739,7 @@ The function `World::RadiusOfGyration2` calculates the radius of gyration square
 Returns a GiNaC expression (`ex` object) representing the normalized radius of gyration squared ($R_g^2$) for the specified structure or sub-unit.
 
 **Implementation Details:**  
-- The function first retrieves the symbol `q` from the `GLEX` (presumably a global lexical environment for symbolic computation).
+- The function first retrieves the symbol `q` from the `GLEX` (a global lexical singleton for symbolic computation).
 - It then calculates the unnormalized form factor `F` using `FormFactor_Unnormalized` with the `GUINIER` representation and expands it as a power series in `q`.
 - <span style="color:blue"> In the context of the Guinier approximation, the form factor expansion is given by $F = (\text{sum}_\beta)^2 - q^2 R_g^2/3 + \cdots$, where $R_g^2$ contributions are weighted by beta terms but not normalized.
 - The function calculates the radius of gyration squared ($R_g^2$) by dividing the coefficient of $q^2$ by the zeroth coefficient (constant term) and multiplying by -3 to correct the sign and factor. text</span>.
@@ -1020,7 +1020,7 @@ Returns a boolean value:
 
 **Implementation Details:**  
 - The function first checks for the existence of the name `n` within the `nameCatalog` using the `hasName` method. The `nameCatalog` is an associative container that maps names to pointers of entities, such as sub-units and structures.
-- Upon confirming the name's existence, the function retrieves the associated entity pointer from the `nameCatalog`. It does not require casting since the type checking is done through the `getType` method, which is presumably part of a base class or interface (`ABSSubUnit`) implemented by all entities.
+- Upon confirming the name's existence, the function retrieves the associated entity pointer from the `nameCatalog`. It does not require casting since the type checking is done through the `getType` method, which is part of a base class or interface (`ABSSubUnit`) implemented by all entities.
 - The function then checks the entity's type using the `getType` method. The type is compared against predefined constants `SUBUNIT` and `SUBUNITCHILD`, which represent possible classifications for sub-units within the system.
 - If the type matches either `SUBUNIT` or `SUBUNITCHILD`, the function returns `true`, indicating that the name refers to a sub-unit. If not, it returns `false`.
 - This function is crucial for operations and analyses that require differentiation between structures and sub-units within the modeled world. It ensures that entities are correctly identified as sub-units before performing sub-unit-specific operations, thereby maintaining the integrity and accuracy of the system's functionality.
@@ -1067,7 +1067,7 @@ Returns a boolean value:
 
 **Implementation Details:**  
 - The function begins by ensuring that the reference points are in a consistent order, specifically alphabetically sorted. This standardization simplifies the search process by maintaining a predictable order in which links are stored and checked. If `r2` is lexicographically smaller than `r1`, the function swaps their values to maintain this order.
-- It then iterates through the `links` container, which presumably holds pairs of linked reference points. Each pair in this container represents a direct link between two points in the 'World'.
+- It then iterates through the `links` container, which holds pairs of linked reference points. Each pair in this container represents a direct link between two points in the 'World'.
 - During iteration, the function checks each pair (`link`) to see if it matches the ordered pair (`r1`, `r2`). The comparison is made first against the alphabetically first point (`r1`) and then against the second point (`r2`).
 - If a matching pair is found, indicating a direct link between `r1` and `r2`, the function returns `true`.
 - If no such pair is found after checking all entries in the `links` container, the function concludes that there is no direct link between `r1` and `r2` and returns `false`.
@@ -1109,7 +1109,7 @@ The `World::getParams` function is designed to provide a copy of the parameter l
 Returns a `ParameterList`, which is a copy of the combined parameter lists (`betas` and `params`) from the 'World'.
 
 **Implementation Details:**  
-- The function starts by creating a new `ParameterList` object named `pl`, initializing it with the contents of the `betas` list. The `betas` list contains a set of parameters, presumably related to specific aspects or properties of entities within the 'World'.
+- The function starts by creating a new `ParameterList` object named `pl`, initializing it with the contents of the `betas` list. The `betas` list contains a set of parameters, related to scatteing lengths within the 'World'.
 - It then inserts all the elements from the `params` list into the newly created `pl`. The `params` list likely contains additional parameters that complement or extend the `betas` list.
 - The `insert` operation effectively merges the contents of `params` into `pl`, combining the two sets of parameters.
 - Finally, the function returns the combined `ParameterList` (`pl`), providing a comprehensive collection of parameters for use in external operations or analyse.
@@ -1176,7 +1176,7 @@ Returns a `ParameterList`, which includes the scattering vector `q` set to the s
 ### `double World::setParameter(ParameterList& pl, string str, double x)`
 
 **Description:**  
-The function `World::setParameter` is designed to update a given `ParameterList` (`pl`) by setting a new value for a specified parameter. It is a versatile function for modifying or initializing parameters within a `ParameterList`, which is presumably used for various calculations or analyses within the 'World'. 
+The function `World::setParameter` is designed to update a given `ParameterList` (`pl`) by setting a new value for a specified parameter. It is a versatile function for modifying or initializing parameters within a `ParameterList`, which is used for evaluating various equations within the 'World'. 
 
 **Parameters:**  
 - `pl (ParameterList&)`: A reference to the `ParameterList` where the parameter is to be set or updated.
