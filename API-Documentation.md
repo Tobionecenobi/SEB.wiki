@@ -1074,6 +1074,155 @@ Returns a boolean value:
 - This function is a key component of the `World` class, enabling the analysis of connectivity and relationships between points within the modeled structure. It is particularly useful in scenarios where understanding the direct interactions or connections between components is crucial for the analysis or navigation of the structure.
 ---
 ---
+### `ReferencePointList World::getReferencePoints(refPoint structure)`
+
+**Description:**  
+`World::getReferencePoints` is a helper function that retrieves all reference points associated with a specific structure within the 'World'. This function plays a crucial role in mapping out the connectivity and relationships within a structure by gathering all the paths that connect the structure to various reference points. It is particularly useful for understanding the internal configuration and reference points within a given structure.
+
+**Parameters:**  
+- `structure (refPoint)`: The reference point identifier for the structure whose reference points are to be retrieved.
+
+**Return Value:**  
+Returns a `ReferencePointList`, which is a list of all reference points (paths) associated with the specified structure.
+
+**Implementation Details:**  
+- The function initializes an empty `ReferencePointList`, a container to hold the reference points associated with the structure.
+- It calls the `addStructureReferences` method, passing the `structure` and the `references` list. This method is responsible for populating the `references` list with all reference points connected to the given structure.
+- The `addStructureReferences` method likely iterates over the structure's components, aggregating the reference points or paths that connect to each component.
+- After `addStructureReferences` completes its operation, the `references` list contains all the reference points associated with the `structure`.
+- The function then returns the populated `ReferencePointList`, providing a comprehensive collection of reference points for the specified structure.
+- This function is essential for tasks requiring a detailed understanding of a structure's internal layout and connectivity in the 'World'. It enables users to access and analyze the network of reference points within a structure,
+---
+## Methods for handling parameters, and evaluating expressions.
+
+---
+---
+### `ParameterList World::getParams()`
+
+**Description:**  
+The `World::getParams` function is designed to provide a copy of the parameter lists maintained within the 'World' class. This function is particularly useful for accessing the combined set of parameters, which includes both `betas` and other parameters represented by `params`. These parameters are crucial for evaluation of output expressions from the system.
+
+**Parameters:**  
+- The function does not take any input parameters.
+
+**Return Value:**  
+Returns a `ParameterList`, which is a copy of the combined parameter lists (`betas` and `params`) from the 'World'.
+
+**Implementation Details:**  
+- The function starts by creating a new `ParameterList` object named `pl`, initializing it with the contents of the `betas` list. The `betas` list contains a set of parameters, presumably related to specific aspects or properties of entities within the 'World'.
+- It then inserts all the elements from the `params` list into the newly created `pl`. The `params` list likely contains additional parameters that complement or extend the `betas` list.
+- The `insert` operation effectively merges the contents of `params` into `pl`, combining the two sets of parameters.
+- Finally, the function returns the combined `ParameterList` (`pl`), providing a comprehensive collection of parameters for use in external operations or analyse.
+- This function is integral for scenarios where a complete and unified view of the parameters governing the entities in the 'World' is needed. By providing a copy of the combined parameter lists, the function ensures that external operations can utilize these parameters without affecting the original lists, thereby maintaining the integrity of the internal state of the 'World' class.
+---
+---
+### `ParameterList World::getParamsq()`
+
+**Description:**  
+The `World::getParamsq` function is tailored to provide a copy of the combined parameter lists from the 'World' class, similar to `getParams`, but with an additional step. This function not only merges the `betas` and `params` lists but also introduces a new parameter `q`, initialized to zero. The addition of `q` is particularly relevant in contexts where `q` (often representing a variable like momentum transfer in scattering problems, known as the 'scattering vector') is a required parameter for subsequent calculations or analyses.
+
+**Parameters:**  
+- The function does not take any input parameters.
+
+**Return Value:**  
+Returns a `ParameterList`, which is a copy of the combined parameter lists (`betas` and `params`) with an additional parameter `q` set to zero.
+
+**Implementation Details:**  
+- The function starts by creating a new `ParameterList` object named `pl`, initializing it with the contents of the `betas` list. The `betas` list contains a set of parameters, relevant to scattering lengths within the 'World'.
+- It then inserts all the elements from the `params` list into the `pl`. The `params` list contains additional parameters that comes from the sub units scattering properties or structures generalization of scattering.
+- After merging `betas` and `params`, the function retrieves the symbol `q` from `GLEX`, a global environment for symbolic computation. `q` is commonly used in mathematical and physical models.
+- The function then adds `q` to the `pl` with a value of 0. This step ensures that `q` is part of the parameter list, initialized to a default value, ready for use in calculations where `q` is required.
+- Finally, the function returns the updated `ParameterList` (`pl`), which now includes the combined `betas` and `params` along with the newly added parameter `q`.
+- This function is essential in scenarios where a comprehensive parameter list, including a specific variable `q`, is needed for detailed computations or modeling tasks. By providing a unified and ready-to-use set of parameters, `World::getParamsq` facilitates seamless integration of these parameters into various operations and analyses within the system.
+---
+---
+### `ParameterList World::getq(double q)`
+
+**Description:**  
+The `World::getq` function is designed to create and return a `ParameterList` that contains the scattering vector `q`, a common variable in scattering theory and related physical analyses. This function initializes the scattering vector with a specific value provided as an argument, making it ready for use in subsequent calculations where the scattering vector is a required parameter.
+
+**Parameters:**  
+- `q (double)`: The numerical value to be assigned to the scattering vector `q`.
+
+**Return Value:**  
+Returns a `ParameterList`, which contains the scattering vector `q` initialized to the specified value.
+
+**Implementation Details:**  
+- The function begins by creating an empty `ParameterList` object named `pl`. This list is intended to hold the scattering vector `q`.
+- It then retrieves the symbolic representation of `q` from `GLEX`, which is a singleton for symbolic computation. In physical and mathematical models, `q` often represents a variable such as momentum transfer.
+- The scattering vector `q` is then added to the `pl` with the value provided by the function's argument. This is done by assigning the numeric value `q` to the symbolic representation `Q` in the `pl`.
+- The function returns the updated `ParameterList` (`pl`), which now includes the scattering vector `q` initialized to the given value.
+- This function is particularly useful in scenarios where calculations or analyses require the specific value of the scattering vector `q`. By providing a ready-to-use `ParameterList` with `q` already initialized, `World::getq` simplifies the setup process for these calculations, enhancing the efficiency and accuracy of the modeling or analysis tasks.
+---
+---
+### `ParameterList World::q(double q)`
+
+**Description:**  
+The function `World::q` serves as a streamlined interface or alias to the `World::getq` function. It is designed to create and return a `ParameterList` that includes the scattering vector `q`, initialized to a specified value. This function provides a more concise way to access the same functionality as `World::getq`, making the code more readable and easier to use in contexts where the scattering vector `q` is a required parameter.
+
+**Parameters:**  
+- `q (double)`: The numerical value to be assigned to the scattering vector `q`.
+
+**Return Value:**  
+Returns a `ParameterList`, which includes the scattering vector `q` set to the specified value.
+
+**Implementation Details:**  
+- The function directly calls `World::getq`, passing along the provided value of `q`. This delegation maintains consistency in how the scattering vector is handled within the class.
+- `World::getq` is responsible for creating a new `ParameterList`, retrieving the symbolic representation of `q` from a global symbolic environment (`GLEX`), and then adding `q` to the `ParameterList` with the specified numerical value.
+- The resulting `ParameterList`, returned by `World::getq`, is then returned by the `World::q` function.
+- This approach of having a shorter-named function (`q`) that wraps around a more descriptively named function (`getq`) is particularly beneficial for enhancing code readability and ease of use, especially in scenarios where the scattering vector `q` is frequently initialized and used across different parts of the system. It simplifies the interface for users of the `World` class, allowing them to quickly and efficiently set up the required `ParameterList` for their calculations or analyses.
+---
+---
+### `double World::setParameter(ParameterList& pl, string str, double x)`
+
+**Description:**  
+The function `World::setParameter` is designed to update a given `ParameterList` (`pl`) by setting a new value for a specified parameter. It is a versatile function for modifying or initializing parameters within a `ParameterList`, which is presumably used for various calculations or analyses within the 'World'. 
+
+**Parameters:**  
+- `pl (ParameterList&)`: A reference to the `ParameterList` where the parameter is to be set or updated.
+- `str (string)`: The name of the parameter to get in symbol library and then set in the `ParameterList`.
+- `x (double)`: The numerical value to be assigned to the specified parameter.
+
+**Return Value:**  
+Returns the numerical value `x` that has been set for the parameter.
+
+**Implementation Details:**  
+- The function begins by retrieving the symbolic representation of the parameter named `str` from `GLEX`, a global environment for symbolic computation. This step translates the string name of the parameter into a symbolic expression (`ex`) that can be used in the `ParameterList`.
+- It then sets or updates the value of this parameter in the provided `ParameterList` (`pl`) to the specified numerical value `x`. This is done by assigning `x` to the symbolic expression `e` in `pl`.
+- The function returns the value `x` that has been set, providing a confirmation of the operation's success.
+- This function is an essential tool for dynamically managing the parameters in the `World` class, allowing users to easily modify or set up the necessary parameters for their specific tasks or models. The ability to update parameters on-the-fly enhances the flexibility and adaptability of the system to various computational needs.
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
+
+---
+---
 
 
 ## Examples
