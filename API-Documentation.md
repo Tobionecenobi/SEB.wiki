@@ -1193,35 +1193,295 @@ Returns the numerical value `x` that has been set for the parameter.
 - This function is an essential tool for dynamically managing the parameters in the `World` class, allowing users to easily modify or set up the necessary parameters for their specific tasks or models. The ability to update parameters on-the-fly enhances the flexibility and adaptability of the system to various computational needs.
 ---
 ---
+### `DoubleVector World::linspace(double q1, double q2, int n)`
 
----
----
+**Description:**  
+The function `World::linspace` is designed to generate a linearly spaced vector of double precision floating-point numbers. This vector spans the range from `q1` to `q2` and includes `n` equally spaced points. This function is akin to the `linspace` function found in numerical computing environments and is particularly useful for creating a series of points for simulations, analyses, or graphical plots.
 
----
----
+**Parameters:**  
+- `q1 (double)`: The starting value of the range.
+- `q2 (double)`: The ending value of the range.
+- `n (int)`: The number of points to be generated in the range.
 
----
----
+**Return Value:**  
+Returns a `DoubleVector`, which is a vector containing `n` linearly spaced values ranging from `q1` to `q2`.
 
----
----
+**Exceptions:**  
+- Throws `SEBException` if either `q1` or `q2` is less than or equal to 0, ensuring that the range values are positive.
+- Throws `SEBException` if `n` is less than or equal to 1, requiring that at least two points are specified to create a meaningful range.
 
+**Implementation Details:**  
+- The function first ensures that `q1` is less than or equal to `q2`. If not, it swaps `q1` and `q2` to maintain a consistent range direction.
+- It then checks the validity of the input values: `q1` and `q2` must be positive, and `n` must be greater than 1. These checks ensure that the function operates on a valid range and generates a meaningful series of points.
+- A `DoubleVector` named `q` is initialized to store the linearly spaced points.
+- The function calculates each point in the range using the formula `((q2 - q1) * i / (n - 1)) + q1`, where `i` is the current index, iterating from 0 to `n-1`.
+- Each calculated point is added to the `q` vector.
+- Once all points are calculated, the `q` vector is returned.
+- This function is essential in scenarios where a set of evenly spaced numeric points is required, such as in data sampling, numerical simulations, or creating plots and graphs. The ability to dynamically generate these points based on specified range and count parameters adds significant flexibility and utility to the `World` class.
 ---
 ---
+### `DoubleVector World::logspace(double q1, double q2, int n)`
 
----
----
+**Description:**  
+The `World::logspace` function is designed to generate a vector of double precision floating-point numbers that are logarithmically spaced between `q1` and `q2`. This is particularly useful for scenarios where a logarithmic scale is more appropriate than a linear scale, such as in frequency domain analyses or when dealing with data that spans several orders of magnitude.
 
----
----
+**Parameters:**  
+- `q1 (double)`: The starting value of the logarithmic range.
+- `q2 (double)`: The ending value of the logarithmic range.
+- `n (int)`: The number of points to be generated in the range.
 
----
----
+**Return Value:**  
+Returns a `DoubleVector`, which is a vector containing `n` logarithmically spaced values ranging from `q1` to `q2`.
 
----
----
+**Exceptions:**  
+- Throws `SEBException` if either `q1` or `q2` is less than or equal to 0, ensuring that the range values are positive and suitable for logarithmic spacing.
+- Throws `SEBException` if `n` is less than or equal to 1, requiring at least two points to create a meaningful range.
 
+**Implementation Details:**  
+- The function first ensures that `q1` is less than or equal to `q2`. If not, it swaps `q1` and `q2` to maintain a consistent range direction.
+- It checks the validity of the input values: `q1` and `q2` must be positive for logarithmic calculations, and `n` must be greater than 1 to generate a valid range.
+- A `DoubleVector` named `q` is initialized to store the logarithmically spaced points.
+- The function calculates each point in the range using the formula `pow(10.0, log10(q2/q1) * i / (n-1) + log10(q1))`, where `i` is the current index, iterating from 0 to `n-1`. This formula generates logarithmically spaced values.
+- Each calculated point is added to the `q` vector.
+- Once all points are calculated, the `q` vector is returned.
+- This function is essential in situations where data or phenomena exhibit exponential or multiplicative patterns, making logarithmic spacing more relevant than linear spacing. It is widely used in various scientific and engineering fields for tasks like frequency response analysis, spectrum analysis, and other logarithmic scale applications.
 ---
+---
+### `DoubleVector World::logspace(double q1, double q2, double base)`
+
+**Description:**  
+The `World::logspace` function, in this variation, generates a vector of double precision floating-point numbers that are spaced along a logarithmic scale defined by a specified base. This function is particularly useful in scenarios where data or phenomena are best represented on a logarithmic scale, and the user needs to specify a custom base for the logarithmic progression.
+
+**Parameters:**  
+- `q1 (double)`: The starting value of the logarithmic range.
+- `q2 (double)`: The ending value of the logarithmic range.
+- `base (double)`: The base of the logarithmic scale used to generate the points.
+
+**Return Value:**  
+Returns a `DoubleVector`, a vector containing values that are logarithmically spaced between `q1` and `q2` using the specified base.
+
+**Exceptions:**  
+- Throws `SEBException` if either `q1` or `q2` is less than or equal to 0, as logarithmic calculations require positive range values.
+- Throws `SEBException` if the specified base is less than or equal to 1, as the logarithmic scale requires a base greater than one.
+
+**Implementation Details:**  
+- The function first ensures that `q1` is less than or equal to `q2`. If not, it swaps `q1` and `q2` to maintain a consistent range direction.
+- It checks the validity of the input values: `q1` and `q2` must be positive, and the base must be greater than one for meaningful logarithmic calculations.
+- A `DoubleVector` named `q` is initialized to store the logarithmically spaced points.
+- The function iteratively calculates points, starting from `q1` and repeatedly multiplying by the base, until the value exceeds `q2`. This loop generates values that are logarithmically spaced according to the specified base.
+- Each calculated point within the range is added to the `q` vector.
+- Once the loop completes, the `q` vector, containing the logarithmically spaced values, is returned.
+- This function is essential for generating data points on a customizable logarithmic scale, particularly in fields like signal processing, acoustic analysis, and other scientific areas where exponential or multiplicative patterns are prevalent. The ability to specify the base provides additional flexibility for modeling and analysis according to specific requirements or characteristics of the data or phenomena being studied.
+---
+---
+### `double World::Evaluate(ex e, ParameterList& pl)`
+
+**Description:**  
+The function `World::Evaluate` is designed to evaluate a mathematical expression represented by a GiNaC `ex` object, given a set of parameters contained within a `ParameterList`. This function plays a crucial role in numerical computations, where symbolic expressions need to be evaluated to produce numeric results based on specific parameter values.
+
+**Parameters:**  
+- `e (ex)`: A GiNaC expression object representing the mathematical expression to be evaluated.
+- `pl (ParameterList&)`: A reference to a `ParameterList` containing the parameters required for evaluating the expression.
+
+**Return Value:**  
+Returns the numeric result of evaluating the expression `e` with the given parameters `pl`.
+
+**Exceptions:**  
+- Throws `SEBException` if the expression `e` does not evaluate to a numeric value. This exception is raised if not all necessary parameters were specified in `pl`, or if the expression inherently does not yield a numeric result.
+
+**Implementation Details:**  
+- The function begins by substituting the parameters from `pl` into the expression `e`. This is accomplished using the `subs` method, which replaces the symbolic variables in `e` with their corresponding numeric values from `pl`.
+- After substitution, the `evalf` method is called on the resulting expression to perform the numeric evaluation.
+- Before returning the result, the function checks whether the evaluated expression is of type `numeric` using `is_a<numeric>`. This check ensures that the expression indeed evaluates to a numeric value, making it safe to convert and return as a `double`.
+- If the check is successful, the function converts the `numeric` result to a `double` using `ex_to<numeric>(result).to_double()` and returns this value.
+- In cases where the result is not a `numeric` type, indicating that the expression did not evaluate to a numeric value (possibly due to missing parameters or other issues), the function throws an `SEBException`.
+- The `World::Evaluate` function is essential for performing numerical evaluations of symbolic expressions within the `World` system. It enables the conversion of complex symbolic formulas into concrete numeric results based on specific parameter values, facilitating accurate and practical computations in various applications.
+---
+---
+### `double World::Evaluate(ex e, ParameterList& pl, double q)`
+
+**Description:**  
+The `World::Evaluate` function is an extension of the basic `Evaluate` method, designed to evaluate a mathematical expression (`ex` object) with an additional parameter `q`. This version is particularly useful in scenarios where the expression `e` depends on a specific value of `q`, such as in scattering theory or other physical models where `q` often represents a momentum transfer vector or a similar parameter.
+
+**Parameters:**  
+- `e (ex)`: A GiNaC expression object representing the mathematical expression to be evaluated.
+- `pl (ParameterList&)`: A reference to a `ParameterList` containing the initial set of parameters required for evaluating the expression.
+- `q (double)`: A numeric value for the additional parameter `q` to be used in the evaluation.
+
+**Return Value:**  
+Returns the numeric result of evaluating the expression `e` with the given parameters `pl` and the additional parameter `q`.
+
+**Exceptions:**  
+- Throws `SEBException` if the expression `e` does not evaluate to a numeric value. This exception could be raised if the expression requires parameters that are not provided in `pl`, or if `e` inherently does not yield a numeric result.
+
+**Implementation Details:**  
+- The function begins by substituting the parameters from `pl` into the expression `e`.
+- It then additionally substitutes the value of `q` into the expression. This is done by calling `getq(q)`, which returns a `ParameterList` with the scattering vector `q` set to the specified value, and then performing a further substitution.
+- After both substitutions, `evalf` is used to evaluate the expression numerically.
+- Before returning the result, the function checks whether the evaluated expression is of type `numeric` using `is_a<numeric>`. This step ensures that the result can be safely converted to a `double`.
+- If the result is a numeric type, it is converted to a `double` and returned. Otherwise, an `SEBException` is thrown.
+- This function significantly enhances the flexibility and applicability of the `World` class by allowing for dynamic evaluations of expressions with varying parameters, particularly the common and important parameter `q`. It enables users to perform detailed and specific numerical analyses based on symbolic expressions.
+---
+---
+### `DoubleVector World::Evaluate(ex e, ParameterList& pl, DoubleVector& q)`
+
+**Description:**  
+The `World::Evaluate` function in this version is designed to evaluate a mathematical expression (`ex` object) for multiple values of a parameter `q`, used in scenarios involving a range of values. It computes the expression for each value in a `DoubleVector` of `q` values, returning the results in a corresponding `DoubleVector`.
+
+**Parameters:**  
+- `e (ex)`: A GiNaC expression object representing the mathematical expression to be evaluated.
+- `pl (ParameterList&)`: A reference to a `ParameterList` containing the parameters required for evaluating the expression, excluding the variable `q`.
+- `q (DoubleVector&)`: A vector of double precision floating-point numbers representing different values of the parameter `q` for which the expression `e` is to be evaluated.
+
+**Return Value:**  
+Returns a `DoubleVector` (vector of doubles), with each element corresponding to the result of evaluating the expression `e` for the respective value of `q` in the input `DoubleVector`.
+
+**Exceptions:**  
+- Throws `SEBException` if the expression `e` does not evaluate to a numeric value for any `q` value. This could occur if the expression requires parameters that are not provided in `pl`, or if the expression inherently does not yield a numeric result.
+
+**Implementation Details:**  
+- The function initializes a `DoubleVector` named `I` with the same size as the input `q` vector, to store the results of the evaluations.
+- It substitutes the parameters from `pl` into the expression `e`, preparing it for further substitution with different `q` values.
+- The function then iterates over each value in the `q` vector. For each iteration:
+  - The value of `q` from the vector is substituted into the expression using `getq(q[i])`, which returns a `ParameterList` with `q` set to the current value.
+  - The expression is numerically evaluated with the current `q` value using `evalf`.
+  - If the result is a numeric type, it is converted to a `double` and stored in the corresponding index of the `I` vector.
+  - If the result is not numeric, an `SEBException` is thrown.
+- After iterating through all values of `q`, the function returns the `I` vector containing the evaluation results.
+- This version of `World::Evaluate` is essential for performing batch evaluations of an expression over a range of parameter values.
+---
+---
+### `DoubleVector World::Evaluate(ex e, ParameterList& pl, DoubleVector& q, string fname, string comment, string prefix)`
+
+**Description:**  
+The `World::Evaluate` function in this version is designed not only to evaluate a mathematical expression (`ex` object) for multiple values of a parameter `q`, but also to output the results along with relevant information to a specified file. It performs the evaluation across a range of `q` values, generates an output file with details about the evaluation, and includes comments and parameters for documentation purposes.
+
+**Parameters:**  
+- `e (ex)`: A GiNaC expression object representing the mathematical expression to be evaluated.
+- `pl (ParameterList&)`: A reference to a `ParameterList` containing the parameters required for evaluating the expression, excluding the variable `q`.
+- `q (DoubleVector&)`: A vector of double precision floating-point numbers representing different values of the parameter `q` for which the expression `e` is to be evaluated.
+- `fname (string)`: The name of the file where the results and information are to be saved.
+- `comment (string)`: A comment or description to be included in the output file.
+- `prefix (string)`: A string prefix to be added before each line in the output file for formatting or comment purposes.
+
+**Return Value:**  
+Returns a `DoubleVector` containing the results of evaluating the expression `e` for each value of `q`.
+
+**Exceptions:**  
+- Throws `SEBException` if there is an issue opening the specified file `fname`. This ensures that the results are only processed if they can be successfully saved to the file.
+
+**Implementation Details:**  
+- The function first evaluates the expression `e` for each value in the `q` vector using the existing `Evaluate` method. The results are stored in a `DoubleVector` named `I`.
+- It then attempts to open an output file stream (`ofstream`) with the provided file name `fname`.
+- If the file cannot be opened, the function throws an `SEBException`.
+- Once the file is successfully opened, the function writes the prefixed header, comment, and expression details to the file.
+- It iterates through the `ParameterList` `pl`, writing each parameter and its value to the file, prefixed as specified.
+- The function then iterates through the `q` and `I` vectors, writing each `q` value and its corresponding evaluation result to the file.
+- After all data has been written, the file is closed.
+- The `I` vector is returned, containing the evaluation results.
+- This function is particularly useful for scenarios where documentation of the evaluation process, including the expression, parameters, and results, is required. It not only performs the numerical evaluations but also provides a comprehensive record of the process and results, which can be used for analysis, reporting, or further processing.
+---
+---
+### `void World::folderprint(string name, string StructureString, bool isLast)`
+
+**Description:**  
+`World::folderprint` is a function designed to visually represent the hierarchical structure of nested structures and sub-units in the 'World' in a format similar to a directory or folder tree. It provides a clear and organized way to display the relationships and nesting of structures and sub-units, enhancing understanding and navigation of the complex structure within the 'World'.
+
+**Parameters:**  
+- `name (string)`: The name of the current structure or sub-unit to be printed.
+- `StructureString (string)`: A string representing the indentation and tree structure, used for formatting the output to show the hierarchy.
+- `isLast (bool)`: A boolean flag indicating whether the current item is the last in its level of the hierarchy, affecting the tree branch style in the output.
+
+**Implementation Details:**  
+- The function checks whether the name provided refers to a structure or a sub-unit using the `isStructure` and `isSubunit` methods.
+- If `name` refers to a structure:
+  - It prints the current `StructureString` followed by a tree branch symbol (`└──` for the last item or `├──` otherwise) and the structure name.
+  - It retrieves the Graph ID (`gid`) of the structure and iterates over its subgraph, calling `folderprint` recursively for each nested item (structure or sub-unit) within the subgraph. The `StructureString` is updated for indentation, and `isLast` is determined based on the position in the iteration.
+- If `name` refers to a sub-unit:
+  - It prints the current `StructureString` followed by the appropriate tree branch symbol and the sub-unit name.
+- If the name does not refer to either a structure or a sub-unit, it throws an `SEBException`, indicating an unexpected scenario.
+- The recursion and iteration effectively traverse the entire hierarchy of structures and sub-units, printing each in a visually organized tree format.
+
+**Usage and Applications:**  
+This function is particularly useful for visualizing the organization and relationships of structures and sub-units within complex systems. The folder-like print format makes it easier to understand the hierarchical layout, akin to viewing a file system's directory structure. It can be used for debugging, documentation, or providing a clear overview of the structural organization in the 'World'.
+---
+---
+### `void World::printGraphIDs()`
+
+**Description:**  
+`World::printGraphIDs` is a function developed to display the association between sub-units or structures and their corresponding sub-graphs within the 'World'. This function iterates through each sub-graph and prints out its Graph ID along with the names of all sub-units or structures belonging to it. Additionally, if an item is a structure, it also prints the Graph ID of that structure, providing a clear and comprehensive mapping of the items to their respective sub-graphs.
+
+**Implementation Details:**  
+- The function iterates over the `subGraphs` container, which is likely a map or an associative array where each entry consists of a Graph ID (key) and a list of names (values) corresponding to sub-units or structures.
+- For each entry (`g`) in `subGraphs`:
+  - The function prints the Graph ID (`g.first`), followed by an arrow (`->`), indicating the mapping from the Graph ID to the list of names.
+  - It then iterates through the list of names (`g.second`), each representing a sub-unit or structure within that particular sub-graph.
+  - For each name (`n`) in the list:
+    - The name is printed.
+    - If the name corresponds to a structure (checked using `isStructure`), the function additionally prints the Graph ID of that structure. This is retrieved using `getStructure(n)->getGraphID()`.
+    - The names are separated by spaces for clarity.
+- The function prints each sub-graph's content on a new line, providing a clear and organized output of the mappings.
+
+**Usage and Applications:**  
+This function is particularly useful for gaining insights into the structure and organization of the 'World', especially in understanding how various sub-units and structures are grouped into sub-graphs. It can serve as a valuable tool for debugging, verifying the correctness of the structure setup, and for documentation purposes. By visualizing the relationships between sub-units, structures, and their respective sub-graphs, users can effectively navigate and comprehend the complex hierarchical organization within the 'World'.
+---
+---
+### `void World::printPath(ReferencePointList path, string prefix, string postfix)`
+
+**Description:**  
+`World::printPath` is a function designed to print out the elements of a `ReferencePointList`, typically representing a path or a sequence of reference points within the 'World'. Each reference point in the path is printed with a specified prefix and postfix, allowing for a customizable and clear presentation of the path.
+
+**Parameters:**  
+- `path (ReferencePointList)`: A list of reference points representing a path within the 'World'.
+- `prefix (string)`: A string to be printed before each reference point. This is useful for formatting or providing context.
+- `postfix (string)`: A string to be printed after each reference point. This can be used for formatting, adding separators, or providing additional context.
+
+**Implementation Details:**  
+- The function iterates over each reference point (`p`) in the given `ReferencePointList` (`path`).
+- For each reference point, the function prints the `prefix`, followed by the reference point `p`, and then the `postfix`.
+- The loop ensures that each reference point in the list is printed with the specified formatting.
+- The function does not return any value as its primary purpose is to output information to the console or standard output.
+
+**Usage and Applications:**  
+This function is particularly useful for visualizing paths or sequences of reference points in a clear and formatted manner. The ability to specify custom prefixes and postfixes allows for flexibility in how the path is presented, making it suitable for various applications such as debugging, data presentation, or logging. It provides a straightforward way to convey the sequence and structure of paths within the complex organization of the 'World', enhancing understanding and communication of the spatial relationships and connectivity within the system.
+---
+---
+### `void World::printLinks()`
+
+**Description:**  
+`World::printLinks` is a function dedicated to displaying all the links present in the 'World'. Each link connects two reference points, indicating a relationship or connection between them. This function iterates through all the links and prints them in a visually structured format, enhancing the understanding of the connectivity within the 'World'.
+
+**Implementation Details:**  
+- The function iterates over the `links` container. This container is likely a collection of pairs, where each pair (`it`) represents a link between two reference points.
+- For each link in the `links` container:
+  - The function sets the width of the output to 50 characters. This fixed width formatting ensures that the output is uniformly aligned for better readability.
+  - It then prints the first reference point of the link (`it.first`), aligns the output to the right, and follows it with a visual representation of a link (`<--->`). This symbolizes the connection between the two reference points.
+  - Finally, the second reference point of the link (`it.second`) is printed.
+  - Each link is printed on a new line, providing a clear and organized view of all the links.
+
+**Usage and Applications:**  
+This function is particularly useful for visualizing the network of connections or relationships between various reference points in the 'World'. It provides a comprehensive overview of how different elements within the 'World' are interlinked, which can be crucial for understanding the structure's overall organization, for debugging purposes, or for documentation. By presenting the links in a consistent and structured format, the function facilitates easy interpretation and analysis of the connectivity within the system.
+---
+---
+### `void World::printList(ReferencePointList path, string prefix, string postfix)`
+
+**Description:**  
+The function `World::printList` is designed to print the elements of a `ReferencePointList`, such as a path or sequence of reference points, with customizable formatting. It iterates through the `ReferencePointList`, printing each reference point with a specified prefix and postfix, where the postfix is applied to all but the last element in the list. This function is particularly useful for displaying sequences of reference points in a structured and readable format.
+
+**Parameters:**  
+- `path (ReferencePointList)`: A list of reference points representing a sequence or path within the 'World'.
+- `prefix (string)`: A string to be printed before each reference point. Useful for adding context or formatting to the output.
+- `postfix (string)`: A string to be printed after each reference point, except for the last one in the list. This can be used for adding separators or additional context.
+
+**Implementation Details:**  
+- The function iterates through the `ReferencePointList` using a for-loop. It uses iterators (`it`) to traverse the list from the beginning to the end.
+- For each reference point in the list:
+  - The function prints the `prefix`, followed by the current reference point (`*it`).
+  - If the current reference point is not the last element in the list (`path.back()`), the function also prints the `postfix`. This ensures that the postfix is not applied after the final element, maintaining a clean output format.
+- The loop continues until all elements in the `ReferencePointList` have been processed and printed.
+
+**Usage and Applications:**  
+`World::printList` is useful for visualizing sequences or paths of reference points, especially in complex systems where understanding the order and relationships between points is essential. The ability to customize the output with prefixes and postfixes allows for flexible formatting, making the function suitable for various applications such as reporting, debugging, or data presentation. The decision to exclude the postfix after the last element ensures a more polished and logical output format.
 ---
 
 
