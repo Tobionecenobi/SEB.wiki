@@ -1404,6 +1404,7 @@ Returns a `DoubleVector` containing the results of evaluating the expression `e`
 
 **Usage and Applications:**  
 This function is particularly useful for visualizing the organization and relationships of structures and sub-units within complex systems. The folder-like print format makes it easier to understand the hierarchical layout, akin to viewing a file system's directory structure. It can be used for debugging, documentation, or providing a clear overview of the structural organization in the 'World'.
+
 ---
 ---
 ### `void World::printGraphIDs()`
@@ -1424,6 +1425,7 @@ This function is particularly useful for visualizing the organization and relati
 
 **Usage and Applications:**  
 This function is particularly useful for gaining insights into the structure and organization of the 'World', especially in understanding how various sub-units and structures are grouped into sub-graphs. It can serve as a valuable tool for debugging, verifying the correctness of the structure setup, and for documentation purposes. By visualizing the relationships between sub-units, structures, and their respective sub-graphs, users can effectively navigate and comprehend the complex hierarchical organization within the 'World'.
+
 ---
 ---
 ### `void World::printPath(ReferencePointList path, string prefix, string postfix)`
@@ -1444,6 +1446,7 @@ This function is particularly useful for gaining insights into the structure and
 
 **Usage and Applications:**  
 This function is particularly useful for visualizing paths or sequences of reference points in a clear and formatted manner. The ability to specify custom prefixes and postfixes allows for flexibility in how the path is presented, making it suitable for various applications such as debugging, data presentation, or logging. It provides a straightforward way to convey the sequence and structure of paths within the complex organization of the 'World', enhancing understanding and communication of the spatial relationships and connectivity within the system.
+
 ---
 ---
 ### `void World::printLinks()`
@@ -1461,6 +1464,7 @@ This function is particularly useful for visualizing paths or sequences of refer
 
 **Usage and Applications:**  
 This function is particularly useful for visualizing the network of connections or relationships between various reference points in the 'World'. It provides a comprehensive overview of how different elements within the 'World' are interlinked, which can be crucial for understanding the structure's overall organization, for debugging purposes, or for documentation. By presenting the links in a consistent and structured format, the function facilitates easy interpretation and analysis of the connectivity within the system.
+
 ---
 ---
 ### `void World::printList(ReferencePointList path, string prefix, string postfix)`
@@ -1482,6 +1486,7 @@ The function `World::printList` is designed to print the elements of a `Referenc
 
 **Usage and Applications:**  
 `World::printList` is useful for visualizing sequences or paths of reference points, especially in complex systems where understanding the order and relationships between points is essential. The ability to customize the output with prefixes and postfixes allows for flexible formatting, making the function suitable for various applications such as reporting, debugging, or data presentation. The decision to exclude the postfix after the last element ensures a more polished and logical output format.
+
 ---
 
 
