@@ -261,3 +261,177 @@ w.Evaluate(Fpoly, params, qvec, "formfactor_polymer.q", "Form factor of single G
 ### Conclusion
 
 This tutorial walked you through the process of modeling a random walk polymer chain using the SEB library, calculating its form factor, and determining its radius of gyration.
+
+---
+
+## Using the Print Functionality to Understand Complex Structures in SEB
+
+This tutorial explains how to build complex polymer structures in the SEB library and utilize the print function to explore these structures. The example will create a 5-chain of stars, with each star comprising four diblock copolymer arms.
+
+### Prerequisites
+
+Ensure the SEB library is installed in your environment. You should have a basic understanding of C++ programming.
+
+### Step 1: Include Necessary Headers
+
+Start by including the standard C++ IO header and the SEB functionality header:
+
+```cpp
+#include<iostream>
+#include "SEB.hpp"
+```
+
+### Step 2: Initialize the Program
+
+Set up the `main` function where you will define and link your polymer structures:
+
+```cpp
+int main() {
+    try {
+        // Implementation will go here.
+    } catch (const SEBException& e) {
+        std::cout << e; // Error handling
+    }
+}
+```
+
+### Step 3: Build the Chain of Stars
+
+Create the initial diblock copolymer, then construct a star by linking four diblock copolymers at a central point. Finally, link five stars to form a chain:
+
+```cpp
+World w = World("w");
+
+// Define diblock copolymer
+GraphID diblock = w.Add(new GaussianPolymer(), "polyA");
+w.Link(new GaussianPolymer(), "polyB.end1", "polyA.end2");
+
+// Define and link star components
+GraphID star = w.Add(diblock, "diblock1");
+w.Link(diblock,"diblock2:polyA.end1", "diblock1:polyA.end1");
+w.Link(diblock,"diblock3:polyA.end1", "diblock1:polyA.end1");
+w.Link(diblock,"diblock4:polyA.end1", "diblock1:polyA.end1");
+
+// Link stars to form a chain
+GraphID chain = w.Add(star, "star1");
+w.Link(star,"star2:diblock1:polyB.end2", "star1:diblock3:polyB.end2");
+w.Link(star,"star3:diblock1:polyB.end2", "star2:diblock3:polyB.end2");
+w.Link(star,"star4:diblock1:polyB.end2", "star3:diblock3:polyB.end2");
+w.Link(star,"star5:diblock1:polyB.end2", "star4:diblock3:polyB.end2");
+
+// Name the final structure
+w.Add(chain, "chain");
+```
+
+### Step 4: Use the Print Function to Explore the Structure
+
+After building the structure, use the `printLinks`, `printGraphIDs`, and `folderprint` functions to visualize the links between components, the IDs of graph elements, and the hierarchical organization of the structure, respectively:
+
+```cpp
+cout << "Links in the world" << endl;
+w.printLinks();
+
+cout << "Graph IDs" << endl; 
+w.printGraphIDs();
+
+cout << "Structure tree with sub-units as leafs in folder format" << endl;
+w.folderprint("chain");
+```
+
+### Output Explanation
+
+The output provides a detailed view of how different parts of the structure are connected:
+
+- **Links in the world:** Shows all the connections between different parts of the polymers, indicating how diblock copolymers are linked to form stars and how stars are linked to form the chain.
+```
+Links in the world
+                                        polyA.end2<--->polyB.end1
+                               diblock1:polyA.end1<--->diblock2:polyA.end1
+                               diblock1:polyA.end1<--->diblock3:polyA.end1
+                               diblock1:polyA.end1<--->diblock4:polyA.end1
+                         star1:diblock3:polyB.end2<--->star2:diblock1:polyB.end2
+                         star2:diblock3:polyB.end2<--->star3:diblock1:polyB.end2
+                         star3:diblock3:polyB.end2<--->star4:diblock1:polyB.end2
+                         star4:diblock3:polyB.end2<--->star5:diblock1:polyB.end2
+```
+- **Graph IDs:** Lists the unique identifiers assigned to each component and sub-component within the structure, illustrating the composition hierarchy.
+```
+Graph IDs
+1 -> polyA polyB 
+2 -> diblock1(1) diblock2(1) diblock3(1) diblock4(1) 
+3 -> star1(2) star2(2) star3(2) star4(2) star5(2) 
+4 -> chain(3)
+```
+- **Structure tree with sub-unit leafs as a folder format:** Visualizes the entire structure in a tree format, similar to a directory structure, providing a clear and intuitive understanding of the complex assembly.
+```
+Structure tree with sub-units as leafs in folder format
+├──chain
+│   ├──star1
+│   │   ├──diblock1
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock2
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock3
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   └──diblock4
+│   │       ├──polyA
+│   │       └──polyB
+│   ├──star2
+│   │   ├──diblock1
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock2
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock3
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   └──diblock4
+│   │       ├──polyA
+│   │       └──polyB
+│   ├──star3
+│   │   ├──diblock1
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock2
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock3
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   └──diblock4
+│   │       ├──polyA
+│   │       └──polyB
+│   ├──star4
+│   │   ├──diblock1
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock2
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   ├──diblock3
+│   │   │   ├──polyA
+│   │   │   └──polyB
+│   │   └──diblock4
+│   │       ├──polyA
+│   │       └──polyB
+│   └──star5
+│       ├──diblock1
+│       │   ├──polyA
+│       │   └──polyB
+│       ├──diblock2
+│       │   ├──polyA
+│       │   └──polyB
+│       ├──diblock3
+│       │   ├──polyA
+│       │   └──polyB
+│       └──diblock4
+│           ├──polyA
+│           └──polyB
+```
+### Conclusion
+
+This tutorial demonstrates how to build a complex polymer structure in SEB and use the print function to gain detailed insights into its composition and organization. By visualizing the structure's components and their connections, researchers can better understand the structures's architecture.
