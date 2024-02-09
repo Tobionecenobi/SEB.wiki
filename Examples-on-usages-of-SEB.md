@@ -77,6 +77,38 @@ cout << "Form Factor string for Python\n" << Fpython << endl << endl;
 cout << "Form Factor string for LaTeX\n" << Flatex << endl << endl;
 ```
 
+The following is the output:
+```
+Form Factor string
+2*((-1+exp(-Rg_A^2*q^2))*Rg_A^(-2)*(-1+exp(-Rg_B^2*q^2))*beta_A*beta_B*Rg_B^(-2)*q^(-4)+(-1+exp(-Rg_B^2*q^2)+Rg_B^2*q^2)*beta_B^2*Rg_B^(-4)*q^(-4)+(-1+exp(-Rg_A^2*q^2)+Rg_A^2*q^2)*Rg_A^(-4)*beta_A^2*q^(-4))*(beta_A^2+beta_B^2+2*beta_A*beta_B)^(-1)
+
+Form Factor string for C/C++
+2.0*( ( exp(-(Rg_A*Rg_A)*(q*q))-1.0)/(Rg_A*Rg_A)*( exp(-(Rg_B*Rg_B)*(q*q))-1.0)*beta_A*beta_B/(Rg_B*Rg_B)/((q*q)*(q*q))+( exp(-(Rg_B*Rg_B)*(q*q))+(Rg_B*Rg_B)*(q*q)-1.0)*(beta_B*beta_B)/((Rg_B*Rg_B)*(Rg_B*Rg_B))/((q*q)*(q*q))+( exp(-(Rg_A*Rg_A)*(q*q))+(Rg_A*Rg_A)*(q*q)-1.0)/((Rg_A*Rg_A)*(Rg_A*Rg_A))*(beta_A*beta_A)/((q*q)*(q*q)))/( (beta_A*beta_A)+(beta_B*beta_B)+2.0*beta_A*beta_B)
+
+Form Factor string for Python
+2*((-1+exp(-Rg_A**2*q**2))*Rg_A**(-2)*(-1+exp(-Rg_B**2*q**2))*beta_A*beta_B*Rg_B**(-2)*q**(-4)+(-1+exp(-Rg_B**2*q**2)+Rg_B**2*q**2)*beta_B**2*Rg_B**(-4)*q**(-4)+(-1+exp(-Rg_A**2*q**2)+Rg_A**2*q**2)*Rg_A**(-4)*beta_A**2*q**(-4))*(beta_A**2+beta_B**2+2*beta_A*beta_B)**(-1)
+
+Form Factor string for LaTeX
+2 \frac{\frac{ {(-1+\exp(- R_{g_{A}}^{2} q^{2}))} {(-1+\exp(- R_{g_{B}}^{2} q^{2}))} \beta_{A} \beta_{B}}{ R_{g_{A}}^{2} R_{g_{B}}^{2} q^{4}}+\frac{ {(-1+\exp(- R_{g_{B}}^{2} q^{2})+ R_{g_{B}}^{2} q^{2})} \beta_{B}^{2}}{ R_{g_{B}}^{4} q^{4}}+\frac{ {(-1+\exp(- R_{g_{A}}^{2} q^{2})+ R_{g_{A}}^{2} q^{2})} \beta_{A}^{2}}{ R_{g_{A}}^{4} q^{4}}}{\beta_{A}^{2}+\beta_{B}^{2}+2  \beta_{A} \beta_{B}}
+
+```
+
+### Alternative for step 5 and step 6
+Instead of usings SEB's ***to string*** functions one can also use ginacs formatting:
+```cpp
+cout << "\nForm Factor (default ginac output) --------------------------------------\n";
+cout <<  dflt << Fexpression << endl;
+    
+cout << "\nForm Factor (latex formatted) -------------------------------------------\n";
+cout <<  latex << Fexpression << endl;
+
+cout << "\nForm Factor (c formatted) -----------------------------------------------\n";
+cout <<  csrc << Fexpression << endl;
+
+cout << "\nForm Factor (Python) ----------------------------------------------------\n";
+cout <<  python << Fexpression << endl;
+``` 
+
 ### Conclusion
 This example demonstrates how an equation can be printed out in different formats. 
 
