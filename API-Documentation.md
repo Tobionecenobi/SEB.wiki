@@ -1488,7 +1488,95 @@ The function `World::printList` is designed to print the elements of a `Referenc
 `World::printList` is useful for visualizing sequences or paths of reference points, especially in complex systems where understanding the order and relationships between points is essential. The ability to customize the output with prefixes and postfixes allows for flexible formatting, making the function suitable for various applications such as reporting, debugging, or data presentation. The decision to exclude the postfix after the last element ensures a more polished and logical output format.
 
 ---
+---
+### `string to_string_cform(ex e)`
 
+**Description:**  
+The function `to_string_cform` is designed to convert a GiNaC expression (`ex` object) into a string representation formatted in C-style syntax. This function is particularly useful for scenarios where GiNaC expressions need to be exported or presented in a format compatible with C or C++ source code. By leveraging GiNaC's `csrc_double` printer, the function ensures the output string is ready for direct inclusion in C/C++ projects, facilitating seamless integration of symbolic computations into numerical codebases.
+
+**Parameters:**  
+- `e (ex)`: The GiNaC expression to be converted into C-style string format.
+
+**Return Value:**  
+Returns a `string` containing the C-style formatted representation of the GiNaC expression.
+
+**Implementation Details:**  
+- The function initializes an output string stream (`ostringstream oss`), which serves as a temporary container for the formatted string.
+- It sets the output format of the stream to `csrc_double` using the `<<` operator. The `csrc_double` flag instructs GiNaC to format the expression in a way that is compatible with C/C++ double precision floating-point syntax.
+- The GiNaC expression `e` is then streamed into `oss` using the `<<` operator, converting it into the specified C-style format.
+- The function uses `oss.str()` to extract the formatted string from the output stream and stores it in a temporary string variable `tmp`.
+- Finally, the function returns `tmp`, containing the C-style formatted representation of the expression.
+
+**Usage and Applications:**  
+`to_string_cform` is essential for developers and researchers who work with symbolic expressions in GiNaC and need to integrate these expressions into C or C++ numerical simulations, analyses, or other codebases. The ability to automatically convert complex symbolic expressions into C-compatible code snippets saves time and reduces the potential for errors in manually translating mathematical formulas. This function enables a smooth workflow between symbolic computation environments and numerical programming, enhancing productivity and ensuring accuracy in the implementation of mathematical models.
+
+---
+---
+### `string to_string_python(ex e)`
+
+**Description:**  
+The function `to_string_python` is crafted to convert a GiNaC expression (`ex` object) into a string representation that is formatted according to Python syntax. This function facilitates the integration of symbolic computations performed in C++ using GiNaC into Python scripts or applications, allowing for seamless transition of mathematical expressions between different programming environments.
+
+**Parameters:**  
+- `e (ex)`: The GiNaC expression to be converted into Python-style string format.
+
+**Return Value:**  
+Returns a `string` containing the Python-formatted representation of the GiNaC expression.
+
+**Implementation Details:**  
+- The function initializes an output string stream (`ostringstream oss`), which acts as a temporary holder for the formatted string.
+- It utilizes the `python` printer of GiNaC, applied through the `<<` operator to the output stream, specifying that the expression `e` should be formatted according to Python syntax.
+- The GiNaC expression `e` is streamed into `oss`, converting it into the desired Python-style format.
+- After conversion, the formatted string is extracted from `oss` using the `oss.str()` method and stored in a temporary string variable `tmp`.
+- The function concludes by returning `tmp`, which now contains the Python-style formatted representation of the expression.
+
+**Usage and Applications:**  
+`to_string_python` is highly beneficial for scenarios where symbolic expressions generated or manipulated in C++ need to be used within Python environments, such as for further analysis, visualization, or integration into larger Python-based computational workflows. This function bridges the gap between C++ and Python, enabling researchers, scientists, and developers to leverage the strengths of both languages—GiNaC's powerful symbolic computation capabilities within C++ and Python's extensive ecosystem for data analysis and scientific computing.
+
+---
+---
+### `string to_string_latex(ex e)`
+
+**Description:**  
+The function `to_string_latex` is designed to convert a GiNaC expression (`ex` object) into a string representation formatted in LaTeX syntax. This function enables the seamless integration of mathematical expressions into documents, presentations, or any material that supports LaTeX, facilitating high-quality presentation of symbolic mathematics.
+
+**Parameters:**  
+- `e (ex)`: The GiNaC expression to be converted into LaTeX-style string format.
+
+**Return Value:**  
+Returns a `string` containing the LaTeX-formatted representation of the GiNaC expression.
+
+**Implementation Details:**  
+- The function initializes an output string stream (`ostringstream oss`), which acts as a temporary container for the formatted string.
+- It utilizes the `latex` flag with the `<<` operator on the output stream, specifying that the expression `e` should be formatted according to LaTeX syntax. This ensures that the expression is converted into a format that is readily usable in LaTeX documents for typesetting mathematical content.
+- The GiNaC expression `e` is streamed into `oss`, converting it into the LaTeX format.
+- After the conversion, the formatted string is extracted from `oss` using the `oss.str()` method and stored in a temporary string variable `tmp`.
+- The function concludes by returning `tmp`, which contains the LaTeX-formatted representation of the expression.
+
+**Usage and Applications:**  
+`to_string_latex` is invaluable for researchers, educators, and anyone involved in the production of scientific or mathematical documentation. It allows for the easy incorporation of complex symbolic expressions into LaTeX documents, ensuring accurate and visually appealing presentation of mathematical content. This function bridges the gap between symbolic computation in GiNaC and the typesetting capabilities of LaTeX, enhancing productivity and ensuring that the mathematical integrity of expressions is maintained when moving from computation to documentation.
+
+---
+---
+### `string to_string(ex e)`
+
+**Description:**  
+The function `to_string` converts a GiNaC expression (`ex` object) into its standard string representation. This function is designed to provide a straightforward way to obtain a textual representation of symbolic expressions managed by the GiNaC library, making it easier to display, log, or process these expressions in text-based formats.
+
+**Parameters:**  
+- `e (ex)`: The GiNaC expression that needs to be converted into a string.
+
+**Return Value:**  
+Returns a `string` that contains the textual representation of the GiNaC expression `e`.
+
+**Implementation Details:**  
+- An output string stream (`ostringstream oss`) is initialized to serve as a temporary buffer for the formatted string.
+- The GiNaC expression `e` is streamed into `oss` using the `<<` operator. This operation leverages GiNaC's default printing mechanism to generate a textual representation of the expression.
+- After streaming the expression into the output stream, `oss.str()` is called to convert the contents of `oss` into a standard `string`. This resulting string (`tmp`) contains the expression `e` in its textual form.
+- The function returns `tmp`, providing the caller with the string representation of the expression.
+
+**Usage and Applications:**  
+`to_string` is a versatile function that can be used in various contexts where symbolic expressions need to be represented as text. It is particularly useful for debugging purposes, logging expression evaluations, or any scenario where expressions need to be presented in a human-readable format. The function simplifies the process of converting complex symbolic expressions into strings, making it easier to work with these expressions outside the symbolic computation environment.
 
 ## Examples
-Practical use cases or snippets to showcase how to use functions or classes.
+For pratical examples of using SEB see [Examples on using SEB](https://github.com/Tobionecenobi/SEB/wiki/Examples-on-usages-of-SEB)
