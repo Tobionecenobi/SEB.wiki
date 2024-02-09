@@ -14,10 +14,10 @@ The foundational theory of SEB is detailed in these journal articles:
 
 ## Features
 SEB offers an array of functionalities, including:
-- Addition of building blocks to a defined world.
-- Simultaneous addition and linkage of a building block to an existing counterpart.
-- Consolidation of linked building blocks into a single structure.
+- Addition of sub units to a defined world.
+- Simultaneous addition and linkage of a sub unit to an existing counterpart.
+- Consolidation of linked sub units into a single structure.
 - Integration and linkage of pre-defined structures.
-- Retrieval of a structure's form factor.
-- Computation of a structure's form factor amplitude concerning a chosen reference point.
-- Derivation of the phase factor of a structure based on two reference points.
+- Retrieval of a structure's form factor and radius of gyration.
+- Computation of a structure's form factor amplitude and mean square distances concerning a chosen reference point to all other reference point.
+- Derivation of the phase factor and mean square distance of a structures two reference points.
